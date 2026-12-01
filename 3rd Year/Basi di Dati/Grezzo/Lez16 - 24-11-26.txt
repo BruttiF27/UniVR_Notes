@@ -1,0 +1,6 @@
+Lez16 Basi di dati - 24-11-26
+
+--- Traduzione in modello logico
+Procediamo con la prossima fase, riguardante la \textbf{traduzione} dello schema concettuale nel modello logico; si tratta di un processo nel quale si applica un insieme di regole di traduzione, ognuna delle quali produce una o più strutture del modello relazionale a partire dai costrutti dell'ER. Generalmente, un'\textbf{istanza di entità} è rappresentata con una \textbf{tupla}, un'\textbf{istanza di relazione} con un \textbf{legame tra tuple} o una tupla esplicita, mentre l'\textbf{identificatore principale} di un'entità prende il ruolo della \textbf{chiave primaria} della tabella che la implementa.
+
+% TODO Ci sono tante, tante, tantissime regole di traduzione da disegnare, temo.

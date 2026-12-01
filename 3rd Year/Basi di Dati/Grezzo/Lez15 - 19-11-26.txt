@@ -1,11 +1,30 @@
 Lez15 Basi di dati - 19-11-26
 
 --- Progettazione logica
-L'obiettivo di questa fase della progettazione è la produzione di uno schema logico che descriva in modo corretto ed efficace ogni informazione contenuta nello schema concettuale. In primo luogo è necessaria una ristrutturazione di tale prodotto, poiché semplifica la successiva fase di traduzione e consente di ottimizzare le strutture rispetto al carico di lavoro\footnote{Inteso come dimensione dei dati e caratteristiche delle operazioni.}. Sono inoltre presenti alcune sottofasi per una buona progettazione: \begin{itemize}
-    \item Analisi delle ridondanze dovute a presenza di dati derivabili.
-    \item Eliminazione delle generalizzazioni.
-    \item Accorpamento/partizionamento di entità e relazioni.
-    \item Scelta degli identificatori principali.
+L'obiettivo di questa fase della progettazione è la produzione di uno schema logico che descriva in modo corretto ed efficace ogni informazione contenuta nello schema concettuale. In primo luogo è necessaria una ristrutturazione di tale prodotto, poiché semplifica la successiva fase di traduzione e consente di ottimizzare le strutture rispetto al carico di lavoro\footnote{Inteso come dimensione dei dati e caratteristiche delle operazioni.}. Sono inoltre presenti alcune sottofasi per una buona progettazione:
+
+\paragraph{Analisi delle derivabilità e ridondanze:} Talvolta è possibile derivare attributi e relazioni ragionando sul modello dei dati, in particolar modo da altri dati, altre entità o relazioni, dal conteggio di occorrenze, ma anche dalla composizione di altre relazioni.\par
+Ottenuto il set di dati derivati sarà poi necessario analizzarli e decidere se memorizzarli esplicitamente, se calcolarli costa più di aggiornarli, oppure calcolarli solo quando serve nello scenario inverso.
+
+\paragraph{Eliminazione delle generalizzazioni:} Si possono sostituire le generalizzazioni dello schema ER con strutture alternative, perché non sono direttamente rappresentabili nel modello relazionale. In particolare, si possono accorpare figli nel padre, padre nei figli, oppure sostituire la generalizzazione con relazioni. Vediamo i vari casi nello specifico: \begin{itemize}
+    \item \textbf{Accorpamento nel padre}: Implica l'eliminazione dei figli, l'accorpamento nel padre di ogni loro attributo, segnato come opzionale, come anche di ogni relazione che coinvolgeva i figli assegnando cardinalità minima zero lato padre. Si aggiunge anche un attributo \textbf{tipo} per distinguere nel padre le occorrenze dei figli eliminati.
+
+    % TODO Inserisci Accorpamento_nel_padre.png
+
+    \item \textbf{Accorpamento nei figli}: Qui è necessario che la generalizzazione sia totale; il padre viene eliminato e ogni figlio ottiene i suoi attributi. Inoltre, le relazioni del padre sono partizionate nei figli con cardinalità minima a zero lato entità esterne.
+
+    % TODO Inserisci Accorpamento_nei_figli.png
+
+    \item \textbf{Sostituzione con relazioni}: Si rimuove la generalizzazione inserendo $n$ relazioni tra il padre e ciascuna delle $n$ entità figlie. Gli attributi non sono spostati.
+
+    % TODO Inserisci Sostituzione_con_relazioni.png
+
 \end{itemize}
 
-% TODO Riprendi da slide 7 - Progettazione logica
+\paragraph{Partizionamento di entità e relazioni:} Si tratta di sostituire un'entità dello schema con una coppia di entità dallo stesso identificatore e una relazione uno a uno che le lega. Questa è una modifica che si apporta solo nel caso in cui ci siano operazioni frequenti che trattano solo un sottoinsieme degli attributi dell'entità.
+
+% TODO Inserisci Entity_partitioning.png
+
+\noindent Il partizionamento delle relazioni si realizza invece sostituendone una $R$ con due relazioni distinte $R_1, R_2$, dove le occorrenze dell'originale si partizionano tra le due. Conviene quando esistono operazioni che fanno riferimento a un sottoinsieme delle occorrenze di $R$ e altre operazioni che si riferiscono al sottoinsieme complementare.
+
+\paragraph{Scelta degli identificatori principali:} Bisogna scegliere un identificatore principale per ogni entità perché sarà usato nel modello relazionale per identificare le tuple rappresentanti le istanze di entità. È preferibile che questi identificatori abbiano pochi attributi e siano usati nelle operazioni, ma per nessun motivo devono averne di opzionali, perché in tal caso non si riuscirebbe a risalire alle istanze.

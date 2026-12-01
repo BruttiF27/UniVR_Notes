@@ -1,21 +1,21 @@
-\contentsline {chapter}{\numberline {1}Progettazione di una base di dati}{3}{}%
+\contentsline {chapter}{\numberline {1}Introduzione e progettazione concettuale}{3}{}%
 \contentsline {section}{\numberline {1.1}Applicazioni gestionali e DBMS}{3}{}%
 \contentsline {section}{\numberline {1.2}Creazione di una base di dati}{4}{}%
-\contentsline {section}{\numberline {1.3}Progettazione concettuale: modello ER}{5}{}%
+\contentsline {section}{\numberline {1.3}Modello Entità-Relazione}{5}{}%
 \contentsline {paragraph}{Approccio Top-Down:}{10}{}%
 \contentsline {paragraph}{Approccio Bottom-Up:}{10}{}%
 \contentsline {paragraph}{Approccio Inside-Out:}{10}{}%
-\contentsline {section}{\numberline {1.4}Progettazione logica: modello relazionale}{11}{}%
-\contentsline {paragraph}{Vincoli di dominio:}{15}{}%
-\contentsline {paragraph}{Vincoli di tupla:}{15}{}%
-\contentsline {paragraph}{Vincoli intrarelazionali:}{15}{}%
-\contentsline {paragraph}{Vincoli interrelazionali:}{16}{}%
-\contentsline {section}{\numberline {1.5}Esercizi svolti}{16}{}%
-\contentsline {chapter}{\numberline {2}Interazione con un database}{17}{}%
-\contentsline {chapter}{\numberline {3}RDBMS e SQL in postgreSQL}{18}{}%
-\contentsline {chapter}{\numberline {4}Query e transazioni}{19}{}%
-\contentsline {chapter}{\numberline {5}Accesso a database da programmi Python}{20}{}%
-\contentsline {chapter}{\numberline {6}Uso di DBMS, NoSQL e MongoDB}{21}{}%
-\contentsline {chapter}{\numberline {7}Database Management Systems}{22}{}%
-\contentsline {chapter}{\numberline {8}Interrogazioni in SQL}{23}{}%
-\contentsline {chapter}{\numberline {9}Architettura NoSQL MongoDB}{24}{}%
+\contentsline {chapter}{\numberline {2}Progettazione logica}{12}{}%
+\contentsline {section}{\numberline {2.1}Modello relazionale}{12}{}%
+\contentsline {paragraph}{Vincoli di dominio:}{16}{}%
+\contentsline {paragraph}{Vincoli di tupla:}{16}{}%
+\contentsline {paragraph}{Vincoli intrarelazionali:}{16}{}%
+\contentsline {paragraph}{Vincoli interrelazionali:}{17}{}%
+\contentsline {section}{\numberline {2.2}Ristrutturazione dello schema concettuale}{17}{}%
+\contentsline {paragraph}{Analisi delle derivabilità e ridondanze:}{17}{}%
+\contentsline {paragraph}{Eliminazione delle generalizzazioni:}{18}{}%
+\contentsline {paragraph}{Partizionamento di entità e relazioni:}{18}{}%
+\contentsline {paragraph}{Scelta degli identificatori principali:}{19}{}%
+\contentsline {section}{\numberline {2.3}Traduzione nel modello logico}{19}{}%
+\contentsline {section}{\numberline {2.4}Sistemi basati sui documenti}{19}{}%
+\contentsline {chapter}{\numberline {3}Algebra relazionale}{21}{}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.28)  20 NOV 2026 10:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.4.28)  1 DEC 2026 15:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -370,58 +370,75 @@ Underfull \hbox (badness 10000) in paragraph at lines 225--227
 
  []
 
-[10 <./Images/Ternary_to_indipendent.png> <./Images/Ternary_to_two_binaries.png>] [11] [12] [13] [14] [15]
-<Images/Structural_bindings.png, id=91, 529.98pt x 99.37125pt>
+[10 <./Images/Ternary_to_indipendent.png> <./Images/Ternary_to_two_binaries.png>]) [11]
+Chapter 2.
+(./Chapters/2.tex [12
+
+] [13] [14] [15] [16]
+<Images/Structural_bindings.png, id=94, 529.98pt x 99.37125pt>
 File: Images/Structural_bindings.png Graphic file (type png)
 <use Images/Structural_bindings.png>
-Package pdftex.def Info: Images/Structural_bindings.png  used on input line 416.
+Package pdftex.def Info: Images/Structural_bindings.png  used on input line 176.
 (pdftex.def)             Requested size: 450.0pt x 84.3765pt.
-) [16 <./Images/Structural_bindings.png>]
-Chapter 2.
-(./Chapters/2.tex) [17
+ [17 <./Images/Structural_bindings.png>]
+<Images/Accorpamento_in_padre.png, id=99, 704.6325pt x 416.55624pt>
+File: Images/Accorpamento_in_padre.png Graphic file (type png)
+<use Images/Accorpamento_in_padre.png>
+Package pdftex.def Info: Images/Accorpamento_in_padre.png  used on input line 201.
+(pdftex.def)             Requested size: 314.99863pt x 186.21548pt.
+<Images/Accorpamento_in_figli.png, id=100, 704.6325pt x 477.785pt>
+File: Images/Accorpamento_in_figli.png Graphic file (type png)
+<use Images/Accorpamento_in_figli.png>
+Package pdftex.def Info: Images/Accorpamento_in_figli.png  used on input line 209.
+(pdftex.def)             Requested size: 314.99863pt x 213.58691pt.
 
-]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<Images/Sostituzione_con_relazioni.png, id=101, 704.6325pt x 618.31pt>
+File: Images/Sostituzione_con_relazioni.png Graphic file (type png)
+<use Images/Sostituzione_con_relazioni.png>
+Package pdftex.def Info: Images/Sostituzione_con_relazioni.png  used on input line 217.
+(pdftex.def)             Requested size: 314.99863pt x 276.4066pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<Images/Entity_partitioning.png, id=102, 663.47874pt x 190.7125pt>
+File: Images/Entity_partitioning.png Graphic file (type png)
+<use Images/Entity_partitioning.png>
+Package pdftex.def Info: Images/Entity_partitioning.png  used on input line 227.
+(pdftex.def)             Requested size: 314.99863pt x 90.5428pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[18 <./Images/Accorpamento_in_padre.png>]
+<Images/Translation_entity.png, id=108, 155.58125pt x 136.51pt>
+File: Images/Translation_entity.png Graphic file (type png)
+<use Images/Translation_entity.png>
+Package pdftex.def Info: Images/Translation_entity.png  used on input line 248.
+(pdftex.def)             Requested size: 112.5pt x 98.70996pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) [19 <./Images/Accorpamento_in_figli.png>] [20 <./Images/Sostituzione_con_relazioni.png> <./Images/Entity_partitioning.png> <./Images/Translation_entity.png>]
 Chapter 3.
-(./Chapters/3.tex) [18
-
-]
-Chapter 4.
-(./Chapters/4.tex) [19
-
-]
-Chapter 5.
-(./Chapters/5.tex) [20
-
-]
-Chapter 6.
-(./Chapters/6.tex) [21
-
-]
-Chapter 7.
-(./Chapters/7.tex) [22
-
-]
-Chapter 8.
-(./Chapters/8.tex) [23
-
-]
-Chapter 9.
-(./Chapters/9.tex) [24
+(./Chapters/3.tex) [21
 
 ] (./main.aux) ) 
 Here is how much of TeX's memory you used:
- 6948 strings out of 476041
- 111787 string characters out of 5793174
+ 6947 strings out of 476041
+ 112469 string characters out of 5793174
  1860388 words of memory out of 6000000
- 27279 multiletter control sequences out of 15000+600000
+ 27291 multiletter control sequences out of 15000+600000
  523856 words of font info for 79 fonts, out of 8000000 for 9000
  1137 hyphenation exceptions out of 8191
  74i,17n,82p,363b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb>
-Output written on main.pdf (25 pages, 278829 bytes).
+Output written on main.pdf (22 pages, 328738 bytes).
 PDF statistics:
  195 PDF objects out of 1000 (max. 8388607)
- 110 compressed objects within 2 object streams
+ 103 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 56 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 81 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,0 +1,91 @@
+Lez17 Basi di dati - 26-11-26
+
+--- Tecnologie NoSQL - Sistemi basati sui documenti
+Gli approcci con not only sql si dividono in quattro categorie: \begin{itemize}
+	\item Sistemi chiave-valore: Ogni dato viene rappresentato con coppie (key, val), dove la chiave identifica le istanze e valore può avere una qualsiasi struttura anche non omogenea nella collezione. Sono tecnologie come Hadoop e Apache Spark.
+	\item Sistemi document-store: Dati rappresentati come collezioni di documenti, intesi come oggetti dalla struttura complessa, ovvero con dati incapsulati senza schema fisso. Questi consentono di definire indici secondari su proprietà degli oggetti. Sono tecnologie come MongoDB e ChouchBase.
+	\item Sistemi extensible-record-store o column store: Dati rappresentati da collezioni di record (tabelle), dove ognuno di loro ha una lista di colonne variabile. Tecnologie come BigTable, HBase o Cassandra.
+	\item Sistemi graph-store: Collezioni di dati rappresentate con grafi; i nodi sono gli oggetti, gli archi le relazioni o proprietà. Tecnologie come OrientDB o Neo4j.
+\end{itemize}
+
+\noindent Questi quattro modelli hanno alcune caratteristiche specifiche; in primo luogo, le istanze di informazioni sono rappresentate da oggetti, dette \textbf{documenti}, i quali hanno una struttura complessa, perché contengono dati incapsulati. Gli oggetti di una collezione non devono necessariamente avere tutti la stessa struttura, ma dovrebbero comunque condividere un nucleo di proprietà comuni.
+
+-- Progettazione dei dati come documenti
+Prestare particolare attenzione nella scelta di chiave di accesso, struttura dei documenti e rappresentazione delle relazioni tra di loro. Esistono due approcci per rappresentare le relazioni tra documenti: mediante \textbf{riferimenti} ottenuti esportando l'ID del documento oppure attraverso \textbf{documenti nidificati}, 
+sfruttando l'incapsulamento.\par
+Il primo approccio porta a schemi normalizzati; per esempio in JSON:
+```
+# Student document
+{
+_id: "ID-001",
+name: "Mario",
+surname: "Rossi"
+}
+
+# Exam document
+{
+_id: “ID-991”,
+student_id: “ID-001”,
+course: “Basi di dati”,
+grade: 25
+}
+
+# Contact document
+{
+_id: “ID-992”,
+student_id: “ID-001”,
+email: “mr@aaa.bb”
+}
+```
+
+Invece usare documenti nidificati porta a dhcemi non normalizzati e parzialmente ridondanti, ma compatti ed efficienti in lettura:
+```
+# Student document
+{
+_id: “ID-001”
+name: “Mario”
+surname: “Rossi”
+exams: [{course: “Basi di dati”
+ grade: 25 }, …]
+contacts: {email: “mr@aaa.bb”
+ tel: 1234567 }
+}
+```
+
+L'approccio normalizzato rappresenta il dato in modo simile a come accade nel modello relazionale; non vi è ridondanza ed eventuali aggiornamenti risultano quindi più semplici. L'approccio \textbf{embedded} invece fa rappresentare in un unico documento quanto è rappresentato di solito nel modello ER, con un'entità E insieme alle sue entità deboli.\par
+Quindi è possibile rappresentare nello stesso documento un'istanza di informazione con altre istanze in essa logicamente contenute. Il documento potrà essere aggiornato come oggetto complesso atomicamente.
+
+--- Progettazione logica
+Supponiamo di partire da un approccio embedded, avendo uno schema ER già ristrutturato e quindi privo di generalizzazioni. Non ha relazioni ternarie e a partire dalle operazioni di elaborazione da eseguire sui dati sono identificate le collezioni di documenti da generare nel sistema {DOC_1, ..., DOC_N}, le quali possono essere al massimo UNA per ogni entità dello schema. Bisogna partire da alcune regole base che guidano ogni traduzione: \begin{itemize}
+	\item Ogni collezione DOC_i è in corrispondenza con un'entità EP dello schema er, detta entità principale della collezione di documenti.
+	\item Per ogni istanza dell'entità principale ci sarà UN SINGOLO documento nella collezione.
+	\item Ogni istanza delle altre entità sarà rappresentata da uno o più documenti incapsulati in un altro documento che rappresenta un'istanza di un'entità principale o di altre entità già incapsulate.
+	\item Le istanze di relazione dello schema ER saranno rappresentate strutturalmente con l'incapsulamento oppure esportando ID del documento o chiavi applicative.
+\end{itemize}
+
+\paragraph{Etichettatura dello schema ER:} Prima fase dove si cerca di individuare le entità principali, le quali saranno etichettate con DOC_i.
+
+% TODO Fai disegno entità principale etichettata, nella slide c'è il numero 14.
+
+\paragraph{Incapsulamento entità non principali:} Per ogni entità E_i non etichettata come principale, è necessario capire in quale collezione incapsularla. Possiamo avere alcuni scenari: \begin{itemize}
+	\item E_i collegata con relazione R a una sola entità principale EP. E_i sarà incapsulata in EP.
+	\item E_i collegata con relazioni R_1, ..., R_N a più entità principali bisognerà scegliere in quale EP incapsularla. Trova quella più appropriata.
+	\item E_i non collegata con relazione R a una EP, ma collegata ad altre entità non principali, collegate a loro volta ad altre EP. Bisognerà scegliere l'entità non principale nella quale incapsulare E_i.
+\end{itemize}
+
+% % TODO Fai disegno entità non principale etichettata, nella slide c'è il numero 16, ..., 21, per ogni caso considerato.
+
+\paragraph{Rappresentazione di tutte quelle relazioni non rappresentate strutturalmente:} Quelle che rimangono devono essere rappresentate col meccanismo dei riferimenti. Ci sono più casi anche qua: 
+
+% TODO Rimuovi l'itemize più esterno qua
+\begin{itemize}
+	\item Per ogni relazione binaria R che coinvolge due entità principali va deciso in quale collezione incapsularla. Ci sono due sottocasi: \begin{itemize}
+		\item R incapsulata in una sola delle due entità principali.
+		\item R incapsulata in ambo le EP, generando ridondanza.
+	\end{itemize}
+	\noindent In ogni caso è usata una freccia semplice $\rightarrow$ per indicare dove viene rappresentata la relazione e la sua etichetta indica se questa è per ID del documento o per chiave applicata. Eventuali suffissi <<(R)>> indicano che la rappresentazione è ridondante.
+\end{itemize}
+
+\noindent Ci sono poi altri casi particolari per quanto riguarda seconda e terza fase: tipo quando un'entità non principale incapsulata in una principale è collegata mediante relazione binaria a un'altra EP, oppure un'entità non principale incapsulata in EP_1 è collegata con relazione binaria a un'altra entità non principale E_y, a sua volta incapsulata in un'altra EP_2.
+
+\paragraph{Quarta fase, rivedila}

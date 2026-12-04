@@ -158,16 +158,263 @@ $P''$ sono: \begin{itemize}
     \item $B \to 1|1B1|A|\epsilon$
 \end{itemize}
 
-% TODO Riprendi da lez9
+\paragraph{Eliminazione delle $\epsilon$-produzioni:} A partire da $G''$, cerchiamo di eliminare le produzioni $x\to\epsilon$, con $x\in V / \{S\}$.
+Per prima cosa è necessario costruire un altro insieme di non terminali $\Gamma^i$ per verificare quali produzioni generano stringhe vuote:
+\begin{itemize}
+    \item $\Gamma^0 = \emptyset$
+    \item $\Gamma^1 = \{S, B\}$
+    \item $\Gamma^2 = \{S, A, B\}$
+\end{itemize}
 
-\paragraph{Eliminazione delle produzioni unitarie:}
+\noindent Prendiamo le produzioni di $\Gamma^2$ e sostituiamo la stringa vuota con ciò che produce effettivamente la singola produzione; ricaviamo il
+nuovo insieme delle produzioni $P'''$: \begin{itemize}
+    \item $S\to \epsilon|A|B \implies S \to B|A|\epsilon$
+    \item $A\to B|0A0|0 \implies A \to B|0A0|0|00$
+    \item $B\to A|1B1|1|\epsilon \implies B \to A|1B1|1|11$
+\end{itemize}
 
-\paragraph{Eliminazione delle $\epsilon$-produzioni:}
+\noindent E quindi la grammatica $G''' = \left<V'', T'', P''', S\right>$. Il senso è fondamentalmente sostituire simboli che generano $\epsilon$ in
+$\Gamma^2$ con la stessa produzione in cui il simbolo è sostituito con $\epsilon$, per esempio: \begin{itemize}
+	\item $A\in \Gamma^2 \implies A \to 0A0 \cup A \to 0\epsilon 0 = 00$
+	\item $B\in \Gamma^2 \implies B \to 1B1 \cup B \to 1\epsilon 1 = 11$
+\end{itemize}
+
+\paragraph{Eliminazione delle produzioni unitarie:} Per produzioni unitarie intendiamo quelle che equivalgono alla rappresentazione di uno stesso
+concetto, come $A\to B$. La rimozione segue un ragionamento analogo a quello usato nel paragrafo appena discusso. Data la nostra grammatica $G'''$
+notiamo che sono presenti le quattro produzioni unitarie: \[
+	S\to A,\qquad S\to B,\qquad A\to B,\qquad B\to A
+\]
+
+\noindent Intuitivamente, si tratta di una specie di "espansione del termine", dove al posto di $A, B$ gli si sostituiscono le relative produzioni,
+facendo ottenere: \begin{itemize}
+    \item $S\to \epsilon|A|B \implies S \to \epsilon|0|00|0A0|1|11|1B1$
+    \item $A\to B|0A0|0 \implies A \to 0|00|0A0|1|11|1B1$
+    \item $B\to A|1B1|1|11 \implies B \to 1|11|1B1|0|00|0A0$
+\end{itemize}
+
+\noindent Tutte produzioni perfettamente accorpabili in $S$ perché producono lo stesso linguaggio, quindi possiamo scrivere: \[
+	S \to \epsilon|0|00|0S0|1|11|1S1
+\]
+
+\noindent Data una grammatica $G$ libera da contesto, si dice che è in forma normale di \textbf{Chomsky} se ogni sua produzione è del tipo $A\to BC$
+oppure $A\to a$, con $A, B, C\in V$ e $a\in T$. Delle produzioni concrete valide per questa forma sono per esempio: \[
+	S\to \epsilon,\qquad S\to 01
+\]
+
+\noindent E ogni grammatica CF priva di simboli inutili, $\epsilon$-produzioni e produzioni unitarie può essere riscritta in tal modo. Consideriamo
+infatti la grammatica $G'''$ di prima; necessitando di simboli diversificati non è possibile mantenere i soli $0,1$, come neanche le relazioni. Sarà
+necessario costruire nuovi insiemi di simboli non terminali per introdurne di nuovi; in particolare: \begin{itemize}
+	\item $V' . V' = V\cup \{X_1\}$, dove $X_1 \to 0$.
+	\item $V'' . V'' = V'\cup \{X_2\}$, dove $X_2 \to X_1S$.
+	\item $V''' . V''' = V''\cup \{X_3\}$, dove $X_3 \to 1$.
+	\item $V'''' . V'''' = V'''\cup \{X_4\}$, dove $X_4 \to X_3S$.
+\end{itemize}
+
+\noindent Riscrivendo tali produzioni in forma compatta, otteniamo la forma normale di Chomsky, il cui vantaggio è che il relativo albero di derivazione
+è sempre binario: \[
+	S \to  \epsilon | X_1X_1 | X_2X_1 | X_3X_3 | X_4X_3
+\]
+
+%
+
+\section{Pumping Lemma e proprietà di chiusura}
+Anche per i linguaggi liberi da contesto vale il \textbf{pumping lemma}; mantiene lo stesso scopo, ovvero fornire una condizione necessaria $\Pi$ purché
+un linguaggio sia libero da contesto, la quale, se negata, dimostra che non lo sia.\par
+Anzitutto, se un linguaggio $L$ è context-free, allora esiste una grammatica $G$ altrettanto libera da contesto che è riconosciuta dal linguaggio;
+dunque $L = L(G)$, e allora $\exists k\in \mathbb{N}$ tale che: \begin{itemize}
+	\item Per ogni stringa del linguaggio di cardinalità maggiore o uguale di $k$: \[
+		\forall z\in L . |z| \geq k
+	\]
+	\item Ne esiste una divisa in cinque parti dove la cardinalità della concatenazione $vwx$ è minore o uguale di $k$ e quella di $vx$ è maggiore di
+		zero: \[
+			\exists z = uvwxy, \text{ con } |vwx|\leq k \text{ e } |vx| > 0
+		\]
+	\item E dove una ripetizione di $i\in \mathbb{N}$ volte delle sottostringhe $v$ e $x$ mantiene $z$ nel linguaggio: \[
+		\forall i\in \mathbb{N} . uv^iwx^iy \in L
+	\]
+\end{itemize}
+
+\noindent Per dimostrarlo è necessario prendere un linguaggio $L$ libero da contesto e una grammatica $G$ tale per cui $L = L(G)$, la quale deve essere
+in forma normale di Chomsky. Prendiamo anche $n = |V|$ il totale di simboli non terminali e fissiamo $k = 2^n$ sfruttando il fatto che l'albero di
+derivazione è binario; inoltre, come conseguenza diretta, a partire da $S$ si avrà un'altezza di $2^{h-1}$.\par
+Bisogna trovare una $z\in L$ tale per cui la sua cardialità sia maggiore o uguale a $k$.
+
+% TODO Riprendi la dimostrazione, minutaggio 00:19
+
+
+
+\begin{comment}
+Avendo un numero di 2^n foglie avrò un'altezza di n+1.
+Il cammino massimo sarà invece 2^{(n-1)+1} e attraverserà n+2 nodi. Questo avrà la foglia terminale e n+1 nodi etichettati con simboli non terminali.
+
+Ora, avendo un numero n di simboli terminali, nel cammino almeno un simbolo non terminale è ripetuto due volte. E' impossibile avere tutti non terminali diversi.
+Questo perché abbiamo un numero n+1 di nodi nel cammino. Quel +1 lo fa ripetere almeno uno.
+
+% TODO Vedi altro disegnino dell'albero di detivazione (il terzo stavolta, fa vedere il senso della divisione in cinque parti della stringa, wild.)
+
+- Uso del pumping lemma per dimostrare un Linguaggio non CF
+Il teorema da dimostrare è praticamente la negazione di quello usato per dimostrare che il linguaggio è CF:
+	\forall k\in N
+		\exists z. |z| \geq k
+		\forall z = uvwxy . |vwx|\leq k, |vx| > 0
+		\exists i . uv^iwx^iy \notin L
+		
+% TODO Vedere ulteriore disegnino sulla divisione in cinque parti di z
+
+
+
+
+Lez10 Fondamenti dell'informatica - 10-11-26
+
+--- Proprietà di chiusura
+I linguaggi CF sono chiusi, differentemente a quelli regolari, solo per unione, concatenazione e stella di Kleene.
+
+- L_1, L_2 due linguaggi CF allora L_1 \cup L_2 è a sua volta CF, L_1*L_2 pure e L_1^* anche.
+
+- Dim:
+L_1, L_2 sono CF per definizione, allora esistono G_1 e G_2 che generano i due linguaggi, dunque L_1 = L(G_1) e L_2 = L(G_2).
+Qua bisogna costruire una grammatica che effettivamente li accetta.
+
+	- L_1 \cup L_2 \implies G_\nu = <V1 \cup V2 \cup {s}, T1\cup T2, P_\nu, S>
+		P_\nu : {S \to S_1|S_2} \cup P_1 \cup P_2; (V1 \cap V2 = \emptyset, T1 \cap T2 = \emptyset)
+		
+	- L_1L_2 \implies G_. = <V1 \cup V2 \cup {s}, T1\cup T2, P_., S>
+		P_\nu : P1 \cup P2 \cup {S \to S_1S_2}
+		
+	- L_1^* \implies G_* = <V1 \cup {S}, T1, P_*, S>
+		P_* = P1 \cup {S \to \epsilon | S_1S}
+		
+\cup_{i\in N} L_i : L_i tutti CF \neg\implies \cup_{i\in N} L_i CF.
+L'unione quindi non si applica quando i linguaggi sono infiniti.
+
+- I linguaggi CF non sono chiusi per intersezione
+Per dimostrarlo formiamo un caso in cui L_1, L_2 sono due CF, ma L_1 \cap L_2 non crea un linguaggio CF.
+
+Prendiamo L_1 = {a^ib^ic^j | i,j\in N}, dove i e j non hanno relazione. Scriviamo la grammatica G_1 con le seguenti produzioni:
+	- S \to RC
+	- C \to cC | \epsilon
+	- R \to aRb | \epsilon
+	
+Sostituendo, otteniamo:
+	- S \to aRbC
+		\to aaRbbC
+		\to aabbC
+		\to aabbcC
+		\to aabbccC
+		\to aabbcccC
+		\to aabbccc 	// L_1 è quindi CF
+		
+Ora prendiamo L_2 = {a^jb^ic^i | i,j\in N}, con le produzioni:
+	- S \to \epsilon | AR
+	- R \to bRc | \epsilon
+	- A \to aA | \epsilon
+	
+Otteniamo:
+	- S \to AR \to aAR
+		\to aaAR
+		\to aaaAR
+		\to aaaR
+		\to aaabRc \to aaabbRcc \to aaabbcc		// QUindi ancvhe L_2 è CF.
+		
+Se adesso prendiamo L_1 \cap L_2 = {a^ib^jc^k | a^ib^jc^k \in L_1 e a^ib^jc^k \in L_2}, con:
+	- {a^ib^jc^k | j = i e j = k} // Le condizioni j=i e j=k sono richieste dall'appartenenza ai linguaggi rispettivamente.
+
+Da qua troviamo che {a^ib^jc^k | i=j=k} = {a^nb^nc^n | n\in N}, ma non è un linguaggio CF.
+
+- I linguaggi CF non sono chiusi per complementazione, qundi L CF \neg\implies C è CF.
+Questo è dovuto alle leggi di de morgan, dove L_1 \cap L_2 = \overline{C_1 \cup C_2}
+
+--- Proprietà di decisione
+	- L(G) = \emptyset è decidibile 			// Dimostrazione banale grazie all'iter di riduzione delle grammatiche, rimuovendo tutti i simboli inutili.
+	- L(G) è finito è problema decidibile 		// Non vederne la dimostrazione, è superflua per quello che mi serve.
+	- L(G) è infinito è problema decidibile		// Ricordo che decidibile si intende poter riportare vero o falso in un numero finito di passi
+	- x\in L(G) è decidibile					// Curiosa questa cosa perché è fondamentalmente il parsing che effettuano i compilatori per capire se la sintassi è corretta.
+\end{comment}
 
 %
 
 \section{Automi a pila}
 
+
+\begin{comment}
+--- Automi a pila
+Permettono di identificare distinzioni all'interno dei CF che non si noterebbero con le sole grammatiche. Prendiamo un linguaggio CF {a^nb^n | n\in N} non regolare.
+Un DFA non esiste in quanto non regolare. Le produzioni sono:
+	- S \to \epsilon | aSb
+	
+Si aggiunge al nastro dell'automa una stack, che consente di avere una memoria e si aggiungono le operazioni di push (aggiungi un simbolo in cima) e pop (rimuovi un simbolo dalla
+cima).
+
+% TODO Vedi disegnino del nastro
+
+--- APND N = <Q, \Sigma, R, \delta, q_0, z_0, F>
+	- Q insieme finito di stati
+	- \Sigma alfabeto finito non vuoto che è il nastro di input
+	- R alfabeto finito dei simboli usati nella pila
+	- q_0\in Q stato iniziale
+	- z_0\in R simbolo iniziale della pila
+	- F\subseteq Q stati finali
+	- \delta : Q\times (\Sigma \cup {\epsilon}) \times R \implies \mathcal{P}(Q\times R)
+		- <q, s, z> \to
+			- <q_1, \gamma_1>, con \gamma\in R^*
+			- <q_2, \gamma_2>
+			
+Gli automi a pila si descrivono con una descrizione istantanea, che è la rappresentazione dello stato e della stack in una certa istanza: <q, aw, z\alpha>
+Quindi, stato, simbolo in lettura a, simboli che restano da leggere w, z simbolo in testa alla stack e \alpha simboli sulla pila
+
+Questa descrizione transita col cambio di stato. Diventa <q', w, \gamma'\alpha>, con \gamma' la sequenza di simboli aggiunti in testa alla stack.
+
+Ci sono due modi per accettare un linguaggio; dato M APND definiamo L_p(M) = {x\in \Sigma^* | <q_0, x, z_0> \to^* <q, \epsilon, \epsilon>, q\in Q} il linguaggio riconosciuto
+per pila vuota. Questi linguaggi svuotano quindi la stack al completamento della lettura.
+
+Alternativamente ci sono gli L_F(M) = {x\in \Sigma^* | <q_0, x, z_0> \to^* <q, \epsilon, \alpha>}, con q\in F e \alpha\in R^*. Questi sono i linguaggi delle stringhe per stato finale.
+
+Quindi ci sono più opzioni, quale scegliere dipende dal caso.
+
+--- Qui ha mostrato un esempio dalle slide, esempio (deterministico e non deterministico)
+
+--- Corrispondenza tra grammatiche CF e APND (automi a pila non deterministici)
+Passa attraverso la forma normale di Greibach. In essa, ogni produzione è del tipo A \to a\alpha con a simbolo terminale (a\in T) e \alpha simbolo non terminale (\alpha\in V^*)
+La sequenza di simboli non terminali corrispondono all'alfabeto della stack.
+
+Inoltre, ogni linguaggio CF può esse3re riconosciuto da un APND con un solo stato. In tal modo se lo stato è unico, non è una variabile.
+
+% TODO Vedere il relativo esempio nelle slide (sia M l'APND con 1 solo stato q definito dalla seguente relazione di transizione:)
+
+I CF, come già visto, sono riconosciuti da APND. Esistono a questo punto grammatiche per i linguaggi regolari che li caratterizzano?
+Sì, sono le grammatiche regolari, la cui caratteristica è avere la stessa struttura delle produzioni per le CF, ma esiste un vincolo forte sulle produzioni a destra. Si dicono
+per questa ragione lineari destre.
+
+Ovvero che A \to wB, con w\in T^* oppure A \to w. Ogni non terminale può generare solo terminali.
+
+Se li proviamo a mettere in forma normale di Greibach, otteniamo:
+	- A\to aB, con a\in T e B\in V
+	- A\to a
+	
+Questo permette la corrispondenza coi linguaggi regolari. Il linguaggio generato da tale grammatica è quindi regolare. Questo risultato ricorda anche che i linguaggi regolari
+sono un sottoinsieme di quelli CF.
+\end{comment}
+
+
 %
 
 \section{Classificazione di Chomsky}
+
+
+
+\begin{comment}
+--- Gerarchia di Chomsky (Ultimo argomento di teoria della prima parte)
+Gerarchia che pone una visuale insiemistica applicata alle varie grammatiche che generano linguaggi:
+	- \emptyset \subseteq regolari \subseteq context free \subseteq dipendenti dal contesto \subseteq Problemi/Linguaggi calcolabili \subseteq Problemi non calcolabili
+
+Inoltre, non ricordo se l'aveva già menzionato, ma l'esistenza degli automi a pila a stati finiti non deterministici (APND) implica l'esistenza di automi a pila a stati finiti
+deterministici (APD). Esistono, sì, ma non consentono di catturare e quindi caratterizzare ogni linguaggio CF. 
+
+Per completezza, le grammatiche dipendenti da contesto hanno un nastro capace di leggere in ogni direzione e sono capaci di riconoscere linguaggi come L = {a^nb^nc^n | n\in N}:
+	- S \to aSBc | aBc
+	- cB \to Bc
+	- bB \to bb
+	- bC \to bc
+	- cC \to cc
+	- aB \to ab
+\end{comment}

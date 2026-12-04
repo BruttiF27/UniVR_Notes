@@ -1,0 +1,128 @@
+Lez15 Fondamenti dell'informatica  30-11-26
+
+--- Tesi di church recall
+Una funzione intuitivamrnte calcolabile è turing-calcolabile, ovvero, esiste una MdT che la calcola. Non è ancora dimostrata o confutata, ma è solida abbastanza perché i tentativi riportano sempre a MdT.
+
+Visto in precedenza che le macchine di turing sono aritmetizzabili, dunque sono in quantità numerabile. In quanto tali, sono associabili a numeri naturali (possono essere ordinate).
+Si possono associare anche in modo biunivoco a numeri naturali, qunidi a una macchina posso associare un dato numero, con il quale posso determinare se è la codifica di una MdT e ricostruire il codice di conseguenza.
+
+L'aritmetizzazione ci porta al concetto di MdT universale, che corrisponde all'\textbf{interprete di un linguaggio di programmazione}. Definiamola:
+Dato un numero x\in N e supponiamo che corrisponda al codice (la matrice di transizione) di una MdT P_u, possiamo costruire una MdT che riceve input x (e lo interpreta come programma) e x_1\in N (parametro di input) tale che p_u(x, x_1) = esegue la MdT M_x (quindi di codice codificato da x) su input x_1.
+
+\forall x_1,x_2\in N . P_u(x_1x_2) = P_{x_1}(x_2).
+P_u è l'interprete, mentre con P_{x_1} identifichiamo la MdT col codice codificato da x_1. x_2 invece è il dato o parametro fornito in input da interpretare.
+
+Il comportamento della MdT universale è descritto da:
+P_u = \begin{cases}
+	P_{x_1}(x_2) se P_{x_1}(x_2)\downarrow // La freccia in giàù significa che il programma termina
+	\uparrow		// Mentre la freccia in su indica che diverge, ha un ciclo infinito.
+\end{cases}
+
+Per esempio, prendiamo:
+```
+input(x)
+input(y)
+
+p = fattorizzazione(x)
+if ok(p) then p(y) // Se p è un programma eseguibile, quindi è riconosciuto dalla funzione ok()
+else while true do { x = x }		// Altrimenti facciamo divergere il programma, mantenendo la funzione una parziale ricorsiva.
+```
+
+Questo programma diverge se p è un codice legale ma p(y)\uparrow oppure se x non è un programma.
+
+--- Problemi non calcolabili (quindi non risolvibili, insolubili)
+- Problema della terminazione: Non esiste una funzione f>N\to N tale che \forall x, y vale f(x,y) = \begin{cases}
+	1 se \phi_x(y)\downarrow\\
+	0 se \phi_x(y)\uparrow
+\end{cases}
+
+Si tratta della ricerca di un programma capace di dire se un qualunque altro programma con un qualunque input termini sul dato input. E' una ricerca ancora perché questo strumento non esiste.
+
+Supponiamo per assurdo che il problema è risolvibile, quindi che:
+\exists g totale ricorsiva tale che \forall x . g(x) = \begin{cases}		// totale significa che termina per ogni input
+	1 se \phi_x(x)\downarrow\\												// \phi_x funzione calcolata dalla MdT di indice x
+	0 se \phi_x(x)\uparrow													//
+\end{cases}
+
+Se supponiamo di essere in grado di decidere (terminare e dare risposta 0 o 1) la terminazione, allora possiamo decidere se \phi_x(x) termina, e quindi g è per costruzione totale calcolabile (perché dipende da qualcosa che sappiamo calcolare).
+Se è totale calcolabile, esiste un indice i_0 della MdT che la calcola.
+
+Definiamo ora una funzione ricorsiva \psi, dove \psi(x) = \begin{cases}
+	Se \uparrow, allora g(x) = 1 = \phi_{i_0}(x)\\
+	Se 0, allora g(x) = 0 = \phi_{i_0}(x)
+\end{cases}
+
+\noindent Anche \psi è calcolabile, perché dipende da g che è calcolabile. Dujnque esiste una mdt che calcola psi, sia i_1 il suo indice. Quindi \psi = \phi_{i_1} Ma cosa succede quando tale macchina converge o diverge?
+
+Supponiamo che termini.
+\psi(i_1) = \phi_{i_1}(i_1)\downarrow. Allora, per definizione di g, g(i_1) = 1. Se è tale, allora per definizione di \psi, \psi(i_1) = \phi_{i_1}(i_1)\uparrow. Praticamente, se converge, diverge. Assurdo.
+
+Supponiamo quindi che diverga.
+\psi(i_1) = \phi_{i_1}(i_1)\uparrow. Allora per definizione di g, g(i_1) = 0 e per definizione di \psi, \psi(i_1) = 0 \implies \phi_{i_1}(i_1).
+
+Dunque la funzione g non può essere calcolabile come neanche la decisione di terminazione.
+
+- Determinare se una funzione è totale, quindi se \forall x f(x)\downarrow
+Abbiamo una h(x) = \begin{cases}
+	1 se \forall y . \phi_x(y)\downarrow\\
+	0 se \exists y . \phi_x(y)\uparrow
+\end{cases}
+
+Qui si ha un singolo test, ma può divergere.
+
+- Determinare se due funzioni f,g:N\to N sono uguali.
+f = g \iff \forall x f(x) = g(x). // Semplice se sono totali
+\psi_1, \psi_2: N\to N \psi_1 = \psi_2 \iff
+	\forall x\in N \psi_1(x)\downarrow \iff \psi_2(x)\downarrow \land \psi_1(x) = \psi_2(x)
+	
+Intuitivamente questo è un problema non calcolabile perché abbiamo infiniti test dove ognuno di loro può divergere.
+
+\nexists f(x, y) % TODO Riprendi dalle slide, non me l'ha fatto vedere
+
+- Problema dell'esistenza di un input di terminazione
+\psi:N\to N, \exists x . \psi(x)\downarrow
+
+\nexist f(x) = \begin{cases}
+	1 \exists y . \phi_x(y)\downarrow\\		// E' una risposta che si può effettivamente dare, il vero problema è la confutazione che richiede infinite verifiche.
+	0 altrimenti, quindi \forall y . \phi_x(y)\uparrow
+\end{cases}
+
+--- Specializzazione
+Detto anche teorema SMN, è un'integrazione nel codice di informazioni note sugli input. Per esempio, se y=5, avremo una f_5(x) = x+5.
+Questa è una funzione che è esattamente la precedente, solo con il valore specifico di input y=5.
+
+Supponiamo di avere una funzione f(xy) = x+y, un possibile pseudocodice porebbe essere: ```
+input(x)
+input(y)
+z = 0
+
+while z \leq x do {y++; z++}
+output(y)
+```
+Che è generale. Se invece sappiamo che l'input y è 5, possiamo scrivere: ```
+input(y)
+
+for z from 0 to 3 {y++}
+output(y)
+```
+
+Teorema: Per ogni coppia di valori m,n\in N tali che m,n \geq 1, esiste una funzione totale s:N^{m+1}\to N tale che
+	\forall x . y_1, ..., y_m vale \lambda y_1 ... y_m z_1 ... z_n . \phi_x(y_1 ... y_m z_1 ... z_m) = \phi_{s(x, y_1 ... y_m)}(z_1 ... z_n).
+// m input da generare, n input da utilizzare.
+	
+Questa era una forma generale, il cui caso più semplice è:
+\lambda yz . \phi_x(y z) = \phi_{s(xy)}(z)
+
+// Nel codice, _{s(xy)} è il codice della mdt x specializzata su input y dipendente funzionalmente da x e y.
+Praticamente si crea un codice nuovo a partire da quello originale e dall'input noto. {s(xy)} rappresenta il fatto che abbiamo un modo alhoritmico totale (ricorsivo totale) pe3r costruire il nuovo codice a partire dall'originale (x) e dall'inpit specializzato (y).
+
+--- 1° proiezione di Futamura
+Dato un programma sorgente (MdT) appartenente a un certo formalismo S, possiamo generare un programma target appartenente a un altro formalismo T tale che i due programmi sono equivalenti.
+
+x\in N P_u interprete se specializzano l'inrerprete sul programma da eseguire.
+
+\phi_u(x, y), per definizione di interprete esegue \phi_x(y), ma è anche uguale a \phi_{s(u, x)}(y). Praticamente il nuovo codice dato da s() fa la stessa cosa.
+
+---
+
+% TODO Riprendi da Insiemi Vs Funzioni

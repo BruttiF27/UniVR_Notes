@@ -24,10 +24,11 @@
 \contentsline {section}{\numberline {4.1}Linguaggi liberi da contesto}{22}{}%
 \contentsline {section}{\numberline {4.2}Semplificazione delle grammatiche CF}{24}{}%
 \contentsline {paragraph}{Eliminazione dei simboli inutili:}{25}{}%
-\contentsline {paragraph}{Eliminazione delle produzioni unitarie:}{26}{}%
 \contentsline {paragraph}{Eliminazione delle $\epsilon $-produzioni:}{26}{}%
-\contentsline {section}{\numberline {4.3}Automi a pila}{26}{}%
-\contentsline {section}{\numberline {4.4}Classificazione di Chomsky}{26}{}%
-\contentsline {chapter}{\numberline {5}Teoria della calcolabilità}{27}{}%
-\contentsline {section}{\numberline {5.1}Meet and fuck kingdom, steve}{27}{}%
-\contentsline {section}{\numberline {5.2}Meet 'n HUH!?}{27}{}%
+\contentsline {paragraph}{Eliminazione delle produzioni unitarie:}{27}{}%
+\contentsline {section}{\numberline {4.3}Pumping Lemma e proprietà di chiusura}{28}{}%
+\contentsline {section}{\numberline {4.4}Automi a pila}{28}{}%
+\contentsline {section}{\numberline {4.5}Classificazione di Chomsky}{28}{}%
+\contentsline {chapter}{\numberline {5}Teoria della calcolabilità}{29}{}%
+\contentsline {section}{\numberline {5.1}Meet and fuck kingdom, steve}{29}{}%
+\contentsline {section}{\numberline {5.2}Meet 'n HUH!?}{29}{}%

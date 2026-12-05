@@ -1,0 +1,145 @@
+Lez12 Elaborazione segnali e imagini - 26-11-26
+
+L'informazione più importante ottenibile dalle immagini è quella data dalle proprietà geometriche. Questi valori son persi nella conversione a 2D e sono recuperabili grazie alla dinamica di coordinate omogenee. - Recap di quanto già visto la scorsa volta.
+
+--- Principio della realtà mista
+Hey lo sapevi che i VFX sono fatti partendo da una scena reale e poi si spiattellano robe su di essa? woooow
+Il principio della realtà mista in pratica mischia la base reale alla quale si possono aggiungere oggetti sintetici. Vedasi per esempio i film d'azione con eventuali incidenti. Ecco, quello.
+
+NB: Distanza focale è la distanza tra piano focale (contenente il foro C) e piano immagine (dove l'immagine è proiettata; la terza coordinata sarebbe il valore di distanza focale $-f$, ma essendo uguale per tutti i punti proiettati la possiamo ignorare)
+
+Piccolo recall: modificare la distanza focale consente di fare zoom-in e zoom-out
+
+--- Parametri estrinseci
+Cambio del sistema di riferimento in uno unico per ogni oggetto; questo è il sistema di riferimento mondo, nel quale anche la camera ha una posizione.
+Questo sistema è dato da rotazione e traslazioni; in teoria l'hai già visto la scorsa lezione. C0è la matrice di trasformazione A.
+Non esistendo una standardizzazinoe precisa su come lavorare sui parametri estrinseci è comune che software diversi usino convenzioni diverse, invertendo assi.
+
+Recall: K è la matrice dei parametri intrinseci, R è un blocco 3x3 e t il vettore delle direzioni.
+
+Riassumendo:
+	- Hai sistema di riferimento mondo nel quale è presente anche la camera.
+	- Si ruota la telecamera sicché il centro corrisponda al centro focale
+	- Si normalizzano i valori ottenuti dell'immagine
+	- Si campionano le coordinate dell'immagine
+	
+--- Metodo di calibrazione della camera
+Sappiamo che la matrice P è la matrice di proiezione prospettica, ma è necessario stimarla in qualche modo, il processo che lo fa è detto \textbf{calibrazione della camera}.
+
+Noi abbiamo la relazione m = PM; Quando P è noto possiamo vedere dove M va a finire nel piano dell'immagine. Ma che succede quando P è sconosciuta?
+Bisognerà stimare questa matrice 3x4, naturalmente.
+
+Se per qualche magheggio conosco un insieme di coppie {m_i, M_i}_{i=1}^n, detti \textbf{punti di calibrazioni} (questi sono corrispondenze 3D-2D), ho una relazione dove P non è nota ma sono noti m ed M per un certo numero di punti.
+
+Possiamo in questi termini definire una corrispondenza m_i = PM_i, per i= 1, ..., n.
+Devo riorganizzare questo insieme di equazioni in tal modo che la stima delle incognite sia semplice. Per adesso assumiamo che i punti di calibrazione siano noti.
+
+Scriviamo una forma generale semplificata di P, dove P^{Ti} sono i vettori colonna trasposti per ogni riga, dove i = 1, ..., 3. La P diventa: \begin{bmatrix}
+	P^{T1}\\
+	P^{T2}\\
+	P^{T3}
+\end{bmatrix}
+
+M_i invece è un vettore in coordinate omogenee 
+M_i = \begin{bmatrix}
+	X_i\\
+	Y_i\\
+	Z_i\\
+	1
+\end{bmatrix} ed m_i la sua proiezione sul piano immagine: m_i = \begin{bmatrix}
+	u_i\\
+	v_i\\
+	1
+\end{bmatrix}
+
+A noi risulta che:
+	- \frac{P^{T1}M}{P^{T3}M} \implies P^{T1}M_i - u_iP^{T3}M_i = 0
+	- '' \implies P^{T2}M_i - v_iP^{T3}M_i = 0
+	
+Questo è un sistema lineare che però presenta 12 incognite, tre per ogni P.
+Per questa ragione servono almeno 12 equazioni, perché ogni corrispondenza ne porta 2. Ciò rende necessario avere solo 6 punti di calibrazione.
+
+Fondamentalmente ci porta a un sistema lineare. E' comodo portarlo a una forma Ax = 0, ovvero una matrice di termini noti che moltiplica un vettore di incognite.
+
+Le x saranno le mie P. Fondamentalmente il vettore ha 12 elementi. Quindi abbiamo:
+A \begin{bmatrix}
+	P1\\
+	P2\\
+	P3
+\end{bmatrix} = 0
+
+A è una matrice almeno 12x12. Le corrispondenze diventano nella forma Ax = 0: \begin{bmatrix}
+	M^{T1} 0000	-u_1M^{T1}\\
+	0000 M^{T1} -v_1M^{T1}\\
+	...
+	M^{Tn} 0000 -u_nM^{Tn}\\
+	0000 M^{Tn} -v_nM^{Tn}
+\end{bmatrix} \begin{bmatrix}
+	P^1\\
+	P^2\\
+	P^3
+\end{bmatrix} = \begin{bmatrix}
+	0
+\end{bmatrix}
+
+Da rivedere e scrivere meglio, ma questo è detto \textbf{metodo diretto della calibrazione} e si basa sulla risoluzione di questo sistema lineare omogeneo Ax = 0.
+Poi dopo aver ricavato x riorganizzo i suoi elementi per ricavare la matrice di proiezione prospettica P^{3x4}.
+
+--- Come ottenere i punti di calibrazione?
+Non sempre i punti di calibrazione sono noti; se voglio calibrare una camera tendenzialmente si inseriscono sulla scena dei specifici \textbf{oggetti di calibrazione}.
+Fondamentalmente si pone la camera su un trepiede per stabilizzarla e poi si usa tale oggetto per identificare le distanze con punti specifici su di esso.
+Ciò consente di identificare il sistema di riferimento mondo, poiché essendo l'oggetto di calibrazione noto, conosciamo anche le sue misure ed è possibile creare corrispondenze tra le misure in pixel e metri.
+
+Nella calibrazione è findamentale che i punti di calibrazione non siano nello stesso piano, perché altrimenti non sarebbe possibile ottenere la terza dimensione. In contesti professionali si tende a usare più scacchiere viste in posizioni diverse.
+
+--- Triangolazione
+Esistono metodi geometrici per la costruzione della matrice A:
+	- Prodotto di Kronecker
+	- Prodotto vettoriale e matrice del prodotto vettoriale
+	- Vettorizzazione e vec-trick
+	
+- Prodotto di kronecker
+Nella moltiplicazione di due matrici, non possiamo farlo con loro che hanno dimensioni arbitrarie. La dimensione delle righe deve essere maggiore o uguale di quella delle colonne dell'altra.
+
+Sia A matrice m\times n e B matrice p\times q, il prodotto di cronecker di a e b è una matrice mp \times nq definita da: \begin{bmatrix}
+	a_{11}B & ... & a_{1n}B\\
+	...\\
+	a_{m1}B & ... & a_{mn}B
+\end{bmatrix}
+
+Gode di proprietà associativa, distributiva, ma non della commutativa.
+Il prodotto trasposto di due matrici è uguale al prodotto di due matrici trasposte, idem per inverse.
+
+- Prodotto vettoriale
+Prodotto vettoriale tra due vettori (definito solo nel mondo 3d) genera un vettore che è ortogonale a entrambi i vettori di input: a\times b \begin{bmatrix}
+	det\begin{bmatrix}
+		a_2a_3\\
+		b_2b_3
+	\end{bmatrix}\\
+	det\begin{bmatrix}
+		a_1a_3\\
+		b_1b_3
+	\end{bmatrix}\\
+	det\begin{bmatrix}
+		a_1a_2\\
+		b_1b_2
+	\end{bmatrix}
+\end{bmatrix}
+
+\noindent Sto tool viene usato per controllare se due vettori differiscono solo per una costante moltiplicativa. Inoltre, a\times b = 0 \iff a = \lambda b, \lambda\in R.
+
+- Matrice del prodotto vettoriale con un vettore
+Dato un vettore a\in R^3, costruisco una matrice 3x3 riorganizzando gli elementi con la diagonale principale a zero: [a]_x \begin{bmatrix}
+	% TODO INSERISCI LA MATRICE IN MATRIX OF A CROSS PRODUCT
+\end{bmatrix}
+
+Definendo la matrice in tal modo, se la moltiplichiamo con un vettore b è come fare il prodotto vettoriale tra a e b.
+
+- Vettorizzazione
+La vettorizzazione di una matrice m\times n, denotata con vec A, è il vettore mn\times 1 ottenuto stackando le colonne di A una sotto l'altra. C'è una relazione tra il prodotto di kronecker e la vettorizzazione: \[
+	vec(AXB) = (B^T\circ\times A)vecX
+\]
+
+\noindent Per matrici A,B,X di dimensioni compatibili. Risulta particolarmente utile per ricavare le X da un'equazione di matrici.
+
+% TODO Rivedi DIRECT METHOD REVISED

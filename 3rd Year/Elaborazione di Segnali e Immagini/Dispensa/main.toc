@@ -26,12 +26,15 @@
 \contentsline {paragraph}{Processo ottico:}{25}{}%
 \contentsline {paragraph}{Processo fotometrico:}{26}{}%
 \contentsline {paragraph}{Geometria dell'immagine:}{26}{}%
-\contentsline {section}{\numberline {3.2}Calibrazione e triangolazione}{27}{}%
-\contentsline {section}{\numberline {3.3}Geometria proiettiva}{30}{}%
-\contentsline {chapter}{\numberline {4}Filtri, edge e contorni}{31}{}%
-\contentsline {chapter}{\numberline {5}Segmentazione}{32}{}%
-\contentsline {chapter}{\numberline {6}Operatori morfologici}{33}{}%
-\contentsline {chapter}{\numberline {7}Utilizzo dell'AI}{34}{}%
-\contentsline {section}{\numberline {7.1}Riconoscimento e collegamento AI}{34}{}%
-\contentsline {section}{\numberline {7.2}Acquisizione e immagini range}{34}{}%
-\contentsline {section}{\numberline {7.3}Feature detection and matching}{34}{}%
+\contentsline {section}{\numberline {3.2}Calibrazione}{27}{}%
+\contentsline {paragraph}{Prodotto di Kronecker:}{31}{}%
+\contentsline {paragraph}{Prodotto vettoriale e matrice del prodotto vettoriale:}{31}{}%
+\contentsline {paragraph}{Vettorizzazione e vec-trick:}{32}{}%
+\contentsline {section}{\numberline {3.3}Triangolazione}{32}{}%
+\contentsline {chapter}{\numberline {4}Filtri, edge e contorni}{34}{}%
+\contentsline {chapter}{\numberline {5}Segmentazione}{35}{}%
+\contentsline {chapter}{\numberline {6}Operatori morfologici}{36}{}%
+\contentsline {chapter}{\numberline {7}Utilizzo dell'AI}{37}{}%
+\contentsline {section}{\numberline {7.1}Riconoscimento e collegamento AI}{37}{}%
+\contentsline {section}{\numberline {7.2}Acquisizione e immagini range}{37}{}%
+\contentsline {section}{\numberline {7.3}Feature detection and matching}{37}{}%

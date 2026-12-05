@@ -85,7 +85,7 @@ Può capitare di avere oggetti sottili; possiamo approssimare la prospettiva pro
 
 %
 
-\section{Calibrazione e triangolazione}
+\section{Calibrazione}
 Come è possibile intuire, esiste una relazione tra gli oggetti osservati nel mondo reale e quelli proiettati sul piano dell'immagine; in particolare
 bisogna considerare i parametri che regolano l'acquisizione, quali la luminosità o l'apertura dell'immagine, per esempio. Capire come stimare tali
 parametri è fondamentale per comprendere che cosa realmente accade nei processi che li mappano alla griglia di campionamento. La \textbf{calibrazione
@@ -182,14 +182,166 @@ trasformazioni percettive senza parametri; è ottenuta quando il fotogramma di r
 dell'immagine sono espressi in coordinate omogenee normalizzate, ovvero $q = K^{-1}m$.\par
 I parametri intrinseci della rispettiva matrice sono il \textbf{punto principale} (centro focale) e la \textbf{distanza focale} in pixel lungo i due
 assi $u,v$, ma esistono anche quelli \textbf{estrinseci}, ovvero \textbf{rotazione} e \textbf{traslazione}, i quali sono definiti da tre valori, uno per
-ogni coordinata metrica, e hanno lo scopo di portare i punti dallo spazio 3D a quello 2D. Tali valori sono applicati su una matrice quadrata $3\times 3$,
-la quale potrà essere ruotata secondo le regole fornite dall'algebra lineare.\par
+ogni coordinata metrica, e hanno lo scopo di portare i punti dal sistema di riferimento del mondo a quello della camera. Tali valori sono applicati su
+una matrice quadrata $3\times 3$, la quale potrà essere ruotata secondo le regole fornite dall'algebra lineare.\par
 Tale matrice, detta \textbf{matrice di rotazione}, è molto importante perché è anche ortogonale\footnote{La lunghezza, quindi la norma, è conservata
 anche dopo una rotazione.} ed essendo i tre valori dei parametri sotto forma di angoli di Eulero, sarà sempre possibile ricavarne una matrice e
-viceversa.
+viceversa. Riassumendo: \begin{itemize}
+	\item Si parte da un sistema di riferimento mondo nel quale è presente anche la camera.
+	\item I parametri estrinseci forniscono informazioni sulla posizione e rotazione della stessa; generalmente si preferisce far corrispondere
+		l'origine del sistema con il centro focale.
+	\item I valori ottenuti dall'immagine devono essere normalizzati.
+	\item Le coordinate dell'immagine sono infine campionate.
+\end{itemize}
 
-% TODO Manca la triangolazione, ma il prof deve spiegarla
+\noindent Abbiamo visto finora il processo di calibrazione con una matrice di proiezione prospettica $P$ nota; quando non lo è possiamo affidarci al
+\textbf{metodo diretto di calibrazione}, fondato su un insieme di coppie $\{m_i, M_i\}_{i=1}^n$ dette \textbf{punti di calibrazione}\footnote{Nella
+pratica, tali punti sono ottenuti mediante uno specifico oggetto di calibrazione.}, le quali sono corrispondenze dei valori tra il sistema 3D e il piano
+immagine 2D. A partire dalla relazione $m = PM$ è possibile ricavare $P\in \mathbb{R}^{3\times 4}$ per quelle corrispondenze conosciute, la quale
+scriviamo come: \[ P = \begin{bmatrix}
+	p_1^T\\
+	p_2^T\\
+	p_3^T
+\end{bmatrix} \]
+
+\noindent Dove $p_i^T$ sono i vettori colonna trasposti per ogni riga, con $i = 1, ..., 3$, mentre $M_i$ è un vettore in coordinate omogenee e $m_i$ la
+sua proiezione sul piano immagine: \[ M_i = \begin{bmatrix}
+	X_i\\
+	Y_i\\
+	Z_i\\
+	1
+\end{bmatrix}\qquad m_i = \begin{bmatrix}
+	u_i\\
+	v_i\\
+	1
+\end{bmatrix} \]
+
+\noindent In questi termini, per ogni corrispondenza, la relazione diventa: \[
+	m = PM \implies m_i = \begin{bmatrix}
+		p_1^T M_i\\
+		p_2^T M_i\\
+		p_3^T M_i
+\end{bmatrix} \]
+
+\noindent Che rappresenta il pixel in coordinate omogenee; per ritornare nello spazio cartesiano bisognerà dividere per $p_3^T M_i$, facendoci arrivare
+al seguente sistema lineare: \[ \begin{cases}
+	u_i = \frac{p_1^T M_i}{p_3^T M_i} \implies p_1^T M_i - u_ip_3^T M_i = 0\\
+	v_i = \frac{p_2^T M_i}{p_3^T M_i} \implies p_2^T M_i - v_ip_3^T M_i = 0
+\end{cases} \]
+
+\noindent Questo presenta un totale di $12$ incognite, tre per ogni vettore colonna trasposto $p_i^T$, richiedendo un totale di almeno $12$ equazioni,
+ma siccome ogni corrispondenza è descritta da due equazioni, sono richiesti solo sei punti di calibrazione, dunque $i = 1, ..., 6$. Riscriviamo il
+sistema in forma matriciale omogenea $Ax = 0$: \[ \begin{bmatrix}
+	M_i^T & 0 & -u_iM_i^T\\
+	0 & M_i^T & -v_iM_i^T
+\end{bmatrix} \begin{pmatrix}
+	p_1\\
+	p_2\\
+	p_3
+\end{pmatrix} = \begin{pmatrix}
+	0\\
+	0
+\end{pmatrix} \]
+
+\noindent Il vettore delle incognite $x\in \mathbb{R}^{12\times 1}$ rappresenta la concatenazione delle tre righe della matrice di proiezione
+prospettica $P$ ed è ottenuto con l'operatore di vettorizzazione $vec()$, che converte una matrice in un vettore, dunque vale $x = vec(P^T)$.\par
+La situazione si complica tuttavia quando è sconosciuta la matrice $A$: per costruirla è necessaria l'applicazione di: \textbf{
+prodotto di Kronecker}, \textbf{prodotto vettoriale}, \textbf{matrice del prodotto vettoriale} e \textbf{vec-trick} mediante vettorizzazione.
+
+\paragraph{Prodotto di Kronecker:} Siano due matrici $A\in \mathbb{R}^{m\times n}, B\in \mathbb{R}^{p\times q}$; il loro prodotto di Kronecker è la
+matrice risultante di dimensione $mp\times nq$ definita da: \[ A\otimes B = \begin{bmatrix}
+    a_{11}B & \dots & a_{1n}B\\
+    \vdots & & \vdots\\
+    a_{m1}B & \dots & a_{mn}B
+\end{bmatrix} \]
+
+\noindent Gode di proprietà associativa e distributiva, ma non della commutativa.
+
+\paragraph{Prodotto vettoriale e matrice del prodotto vettoriale:} Dati due vettori $a,b\in \mathbb{R}^3$ il loro prodotto vettoriale è il vettore
+risultante da: \[ a\times b = \begin{bmatrix}
+	det\begin{bmatrix}
+		a_2a_3\\
+		b_2b_3
+	\end{bmatrix}\\
+	- det\begin{bmatrix}
+		a_1a_3\\
+		b_1b_3
+	\end{bmatrix}\\
+	det\begin{bmatrix}
+		a_1a_2\\
+		b_1b_2
+	\end{bmatrix}
+\end{bmatrix} \]
+
+\noindent In questo ambito si tratta di un'operazione usata per controllare se due vettori differiscano solo da una costante moltiplicativa; infatti,
+presi due diversi da zero, vale: $a\times b = 0 \iff a = \lambda b$, con $\lambda\in \mathbb{R}$. Questa operazione è riscrivibile anche in forma di
+matrice antisimmetrica per poterlo usare nelle operazioni tra matrici. Dato un vettore $a\in \mathbb{R}^3$, la matrice: \[ [a]_{\times} = \begin{bmatrix}
+	0 & -a_3 & a_2\\
+	a_3 & 0 & -a_1\\
+	-a_2 & a_1 & 0
+\end{bmatrix} \]
+
+\noindent Si comporta come il prodotto vettoriale per $a$. In altre parole, se moltiplichiamo tale matrice con un vettore $b$ è equivalente a farne il
+prodotto vettoriale.
+
+\paragraph{Vettorizzazione e vec-trick:} La vettorizzazione di una matrice $A\in \mathbb{R}^{m\times n}$, indicata con $vec(A)$, è il vettore di
+dimensione $m\cdot n\times 1$ ottenuto impilando le colonne della matrice una sotto l'altra. C'è inoltre una relazione tra la vettorizzazione e il
+prodotto di Kronecker, conosciuta come \textbf{vec-trick}: \[
+    vec(A X B) = (B^T\otimes A)\cdot vec(X)
+\]
+
+\noindent La quale vale per matrici $A, B, X$ di dimensioni compatibili. Risulta particolarmente utile per estrarre l'incognita $X$ da un'equazione di
+matrici. Ciò detto, usando le proprietà del prodotto di Kronecker e del vec-trick, otteniamo: \[
+	m_i \times PM_i = 0 \iff (M_i^T\otimes [m_i]_{\times}vec(P)) = 0
+\]
+
+\noindent La risoluzione del sistema lineare produce un autovettore che popolerà la matrice di proiezione prospettica, la quale consente di stimare i
+parametri di calibrazione. È inoltre possibile controllarne la correttezza facendo una riproiezione sull'immagine; se i punti ottenuti corrispondono a
+quelli inizialmente impostati, è corretta. Inoltre, per separare parametri intrinseci ed estrinseci da $P$ è necessario applicare una fattorizzazione
+QR, dove la si scompone nel prodotto di più matrici.
 
 %
 
-\section{Geometria proiettiva}
+\section{Triangolazione}
+Il processo di \textbf{triangolazione} si basa sul concetto di \textbf{stereopsi}, che in computer vision è il processo di stima della struttura
+tridimensionale di una scena a partire da una coppia di immagini che la osservano da due punti di vista diversi. Se ci troviamo in uno stesso sistema
+di riferimento mondo, osservando un oggetto da due viste diverse si avranno punti altrettanto diversi, i quali creano una corrispondenza. Il riferimento
+al triangolo è dato dal fatto che si va a creare il terzo lato del triangolo collegando questi due punti tramite il \textbf{calcolo dei punti di
+corrispondenza}.\par
+A partire dalle due matrici di proiezione prospettiche ottenute dalle due viste, è possibile ottenere la terza dimensione; naturalmente essendo i punti
+diversi è necessario considerare la disparità nelle coordinate dei punti con un \textbf{vettore di disparità} e, conoscendolo, sarà possibile calcolare
+le corrispondenze. Possiamo considerare un primo caso ideale dove le due camere hanno la stessa orientazione ma sono leggermente traslate, come nel
+caso dei tuoi occhi; in tal caso otterremo un sistema la cui disparità affligge esclusivamente la coordinata $x$: \[ \begin{cases}
+	\frac{f}{z} = \frac{-u}{x}\\
+	\frac{f}{z} = \frac{u'}{b-x}
+\end{cases} \]
+
+\noindent Dove $f$ è la distanza focale, $b$ la \textbf{baseline}, ovvero la distanza tra i due punti delle viste e la coordinata $z$, uguale per ambo
+le immagini, è data da $z = \frac{bf}{u'-u}$.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.7\linewidth]{Images/Triangulation.png}
+	\caption{Triangolazione}
+\end{figure}
+
+\noindent Quindi abbiamo capito che per stimare la coordinata di profondità $z$ bisogna conoscere la \textbf{geometria della postazione}, ovvero
+baseline e distanza focale, e la \textbf{disparità} $u'-u$, dove quest'ultima è inversamente proporzionale a $z$. Consideriamo ora un caso più generico
+dove le camere sono in posizione arbitraria, le quali sono calibrate con due matrici di proiezione prospettiche diverse $P, P'$. Volendo stimare la
+profondità si avrà il fattore $M$ incognito; riprendendo il sistema lineare discusso prima: \[ \begin{cases}
+	p_1^T M - up_3^T M = 0\\
+	p_2^T M - vp_3^T M = 0
+\end{cases} = \begin{cases}
+	(p_1 - up_3)^T M = 0\\
+	(p_2 - vp_3)^T M = 0
+\end{cases} \]
+
+\noindent Che scritto in forma matriciale, considerando ambo le viste, è: \[ \begin{bmatrix}
+	(p_1 - up_3)^T\\
+	(p_2 - vp_3)^T\\
+	(p_1' - u'p_3')^T\\
+	(p_2' - v'p_3')^T
+\end{bmatrix} M = 0 \]
+
+\noindent La risoluzione di questa matrice riporta la coordinata della profondità. Questo processo è molto importante nella ricostruzione 3D, poiché
+proiettando i punti dal piano immagine a quello reale è necessario avere le corrispondenze.

@@ -1,0 +1,63 @@
+Lez13 Elaborazione dei segnali e immagini - 30-11-26
+
+--- Something something MATLAB
+
+Script processo generale di calibrazione
+1. Definisci la matrice delle coordinate omogenee, carica l'immagine e poi usando ginput() ottieni le coordinate effettive cliccando sui punti specifici dell'immagine.
+2. Inizia l'effettivo processo di calibrazione, dove creiamo la matrice (M_i^T \timmes\circ [m_i]_X)vec P=0
+
+Quindi la matrice del cross product con vettore a, poi il prodotto di kronecker tra M_i e ax per poi creare la matriciona A 12x12, che consente di stimare i parametri di calibrazione.
+
+Risolvendo il sistea lineare si ottiene un autovettore il quale popolerà la matrice di proiezione prospettica P.
+
+E' possibile controllare la correttezza di P facendo una riproiezione sull'immagine; se i punti corrispondono a quelli impostati inizialmente, va bene. Altrimenti è sminchiata.
+
+Potendo fare una riproiezione è naturalmente possibile segnare punti in coordinate specifiche dell'immagine. Per esempio, possiamo generare un insieme di punti in una zona specifica, come lo spigolo dell'oggetto di calibrazione.
+
+Questo è uno dei principi base detto camera matching, viene usato negli effetti speciali per creare realtà miste. One step closer to after effects.
+
+--
+
+La matrice di proiezione prospettica contiene parametri intrinseci ed estrinseci; generalmente ci interessa averli separati. Questa separazione si può ottenere con una fattorizzazione QR, ovvero si scompone una matrice nel prodotto di più matrici. Dagli estrinseci possiamo pure capire dove si trova la camera all'interno della scena, quindi dello spazio mondo.
+Nel codice: Kf (intrinseci), Rf (estrinseci), tf (vettore di traslazione)
+
+--- Triangolazione
+Principio con il quale riusciamo a ottenere il 3d dal 2d, basato sulla stereopsi (percezione del mondo attraverso due punti di vista, che fornisce la depth perception)
+
+In computer vision, la stereopsi è il processo di stima della struttura 3d di una scena a partire da una coppia di immagini che la osservano da due punti di vista diversi.
+
+Il processo è detto triangolazione perché si va praticamente a creare il terzo lato del triangolo coi due raggi che sono espressi dalle due immagini.
+Quando osservo una scena 3d mi concentro su un singolo punto e si verifica dove questo è stato proiettato in entrambe. Bisogna trovare un criterio per poter riconoscere che un punto di un'immagine corrisponde a quello dell'altra: calcolo dei punti di corrispondenza è il nome del problema.
+
+Ottenute le matrici di proiezioni prospettiche di ambo le viste possiamo effettivamente ottenere la terza dimensione. Se non l'ho già detto, il terzo lato del triangolo è ottenuto collegando i punti corrispondenti sulle due immagini. Prendi immagine alla slide 40.
+Naturalmente i punti saranno in posizioni diverse; è necessario quindi considerare tale displacement con il vettore disparità. Conoscendo il displacement è possibile calcolare la corrispondenza.
+
+- Come recuperare le inforazioni 3d?
+Caso ideale dove le due camere hanno stessa orientazione e direzione ma sono leggermente traslate, i piani immagine sono paralleli tra di loro. Simile alla situazione degli occhi, insomma.
+Otteniamo un sistema la cui disparità riguarda solo un contributo sull'asse orizzontale. La distanza tra i due punti delle immagini è detta \textbf{baseline} $b$. Con distanza focale f, otteniamo un sistema lineare: \begin{cases}
+	\frac{f}{z} = \frac{-u}{x}\\
+	\frac{f}{z} = \frac{u'}{b-x}
+\end{cases}
+
+\noindent Mentre la coordinata Z sarà uguale per ambo i triangoli, ed è \[
+	z = \frac{bf}{u'-u}
+\]
+
+\nonident Per stimare la profondità z bisogna conoscere la geometria del setup (ovvero b ed f) e la disparità (u'-u), dove quest'ultima è anche inversamente proporzionale alla profondità. (riferimento al concetto di parallasse)
+
+- Caso più generico dove due telecamere in posizione arbitraria
+Le due camere sono calibrate con matrice P e P'. Vogliamo stimare il 3D, quindi M non è noto, mentre gli altri fattori sì. Riprendiamo il sistema lineare: \begin{cases}
+	p_1^T M - up_3^T M = 0\\
+	p_2^T M - vp_3^T M = 0
+\end{cases} = \begin{cases}
+	(p_1 - up_3)^T M = 0\\
+	(p_2 - vp_3)^T M = 0
+\end{cases}
+
+\noindent Che in forma matriciale è:
+
+% TODO Riprendi la matrice a slide 44.
+
+La soluzione è quindi ottenuta da tale sistema lineare omogeneo. Naturalmente le due camere dalle quali sono presi i punti m, m' devono avere lo stesso sistema di riferimento mondo. La ricostruzione 3d da immagini si basa sulla triangolazione, calcolare i punti corrispondenti è fondamentale. Si riproiettano in soldoni i punti 2d sul 3d.
+
+Se si aggiungesse una terza camera otterremmo una terza vista che renderebbe le corrispondenze più rigide e una matrice 6x4.

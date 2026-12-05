@@ -1,0 +1,21 @@
+Lez14 Elaborazione dei segnali e immagini - 03-12-26
+
+9.5 length
+4.5 height
+
+I parametri \phi indicano la posizione della camera nel sistema di riferimento mondo; se ho apito bene corrispondono ai parametri estrinseci.
+
+Nello script matlab sono indicate le misure in millimetri, ma quello che ne risulta è in pixel.
+Prendere quindi le formule per ottenere:
+	- risoluzione
+	- focale in pixel asse u e asse v
+	
+--- Script proiezione prospettica - sensore fisso
+- f: Distanza focale in mm; più basso è, maggiore è l'FOV e viceversa.
+- dim_U: Dimensione orizzontale dei rettangolini nella griglia di campionamento.
+- dim_V: Idem, ma verticale
+- phi_x, phi_y, phi_z: Rotazione della camera sui tre assi
+- C_x, C_y, C_z: Posizione della camera sui tre assi rispetto al sistema mondo.
+- Near: Quanto la camera riesce a guardare vicino
+- Far: Quanto la camera riesce a guardare lontano
+

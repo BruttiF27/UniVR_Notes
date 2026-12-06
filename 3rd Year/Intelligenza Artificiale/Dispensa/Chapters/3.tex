@@ -1,8 +1,60 @@
-\section{Agenti basati sulla logica}
+\section{Agenti basati sulla conoscenza}
+Gli \textbf{agenti basati sulla conoscenza} decidono quali azioni intraprendere grazie a un processo di ragionamento che opera su una rappresentazione
+interna di conoscenza, detta \textbf{knowledge base} (KB). Intuitivamente, si tratta di un insieme di formule espresse in un linguaggio specifico di
+\textbf{rappresentazione della conoscenza}, ognuna delle quali è un'asserzione sul mondo.\par
+La KB prevede due operazioni fondamentali per aggiungere nuove formule (\textbf{TELL}) e fare interrogazioni (\textbf{ASK}), ognuna delle quali può
+comportare la derivazione di nuove formule. Questo processo di inferenza è sempre basato sulla KB, per questo motivo gli agenti non possono "inventarsi
+i fatti". Con tali caratteristiche, possiamo rappresentare questi agenti in due modi: \begin{itemize}
+    \item \textbf{A livello della conoscenza}: Viene considerata solo la conoscenza.
+    \item \textbf{A livello dell'implementazione}: Vengono considerate solo le strutture dati e gli algoritmi che manipolano la KB.
+\end{itemize}
+
+\noindent Il seguente algoritmo mostra il workflow di un agente basato sulla conoscenza, il quale deve essere capace di rappresentare stati e azioni,
+incorporare nuove percezioni, aggiornare rappresentazioni interne del mondo, ma soprattutto dedurre proprietà nascoste del mondo e scegliere azioni
+appropriate: \begin{algorithm}[h]
+    \caption{KB-Agent(percept) \textbf{returns} action}
+    \begin{algorithmic}[i]
+        \State Tell(KB, Make-Percept-Sentence(percept, t))
+        \State action $\gets$ Ask(KB, Make-Action-Query(t))
+        \State Tell(KB, Make-Action-Sentence(action, t))
+        \State t $\gets$ t+1
+        \State \textbf{return} action
+    \end{algorithmic}
+\end{algorithm}
+
+\noindent Un esempio di applicazione degli agenti basati sulla conoscenza è quello del \textbf{mondo del Wumpus}; un semplice giochino il cui scopo è
+esplorare una griglia $4\times 4$, trovare la posizione con l'oro, e scappare via illesi senza che il Wumpus (FOE) uccida il giocatore. In particolare,
+la descrizione PEAS è: \begin{itemize}
+    \item \textbf{Misura di prestazione}: $+1000$ se ottieni l'oro, $-1000$ se muori, $-1$ per ogni passo effettuato, $-10$ se usi la freccia.
+    \item \textbf{Ambiente}: Le posizioni adiacenti alla FOE emettono fetore, quelle vicine ai pozzi hanno una brezza. Scoccare la tua unica freccia
+        uccide la FOE se sei rivolto verso di lei, altrimenti è sprecata. L'azione di raccolta prende l'oro se sei nella posizione corretta e quella di
+        rilascio lo riposiziona in quella corrente.
+    \item \textbf{Attuatori}: GiraSinistra, GiraDestra, Avanti, Raccogli, Rilascia, Scocca.
+    \item \textbf{Sensori}: Brezza, Fetore, Luccichio, dove quest'ultimo segnala che l'oro è in quella posizione.
+\end{itemize}
+
+\noindent Si tratta di un problema non completamente osservabile data la sola percezione locale; inoltre è deterministico, sequenziale, statico (La FOE
+e i pozzi sono immobili), discreto e ad agente singolo. Una sua esplorazione potrebbe essere la seguente:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Images/Wumpus_world.png}
+    \caption{Esempio esplorazione mondo del Wumpus}
+\end{figure}
+
+\noindent L'agente inizia sempre dalla posizione in basso a sinistra e la difficoltà principale è data dal conoscere solo lo stato delle stanze visitate.
+La prima istanza di ragionamento lo vede dichiarare ambo le stanze adiacenti come OK, ma muovendosi in $(0,2)$ percepirà il fetore della FOE, facendogli
+capire che potrebbe trovarsi una casella sopra o alla sua destra. L'agente tornerà quindi indietro per andare nell'altra stanza dichiarata sicura.
+Trovandosi quindi in $(3,1)$ percepirà la brezza, ma si troverà in una posizione ambigua, dove scegliere una direzione non è chiaro. È evidente come
+andare avanti a tentoni non sia ideale per risolvere il problema in modo affidabile.
 
 %
 
 \section{Rappresentazione della conoscenza}
+
+% TODO Riprendi da proof methods, è la Lez11, slide 39. Sì, potrei essere un pò indietro.
+
+$\vDash, \vdash$
 
 %
 

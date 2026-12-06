@@ -1,0 +1,61 @@
+Lez18 Intelligenza artificiale - 03-12-26
+
+- Apprendimento supervisionato (Slide 6 delle basi del machine learning)
+
+- Apprendimento non supervisionato
+
+- Apprendimento tramite rinforzo
+
+Ci sono più tipi di apprendimento:
+	- Supervised: y = f(\underline{x}), dati (\underline{x}, \underline{y}) l'agente impara f(), una funzione di approssimazione.
+	- Unsupervised: f(\underline{x}), dato (\underline{x}) impara f() come una rappresentazione compatta di \underline{x}[Clustering]
+	- Reinforcement: y = f(\underline{x}), z. Dati (\underline{x}, \underline{z}) impara f() che genera y. \underline{x} è lo stato, \underline{z} il segnale di ricompensa.
+
+--- Metodi per stimare f()
+- Predizione
+Dato un insieme di input da ottenere facilmente X = (X_1, X_2 ..., X_p) si predice un output difficile da misurare Y = f(X)+\epsilon.
+\epsilon è un termine di errore casuale indipendente da X, ed f() rappresenta informazioni sistematiche di X riguardo a Y.
+La predizione costruisce un modello \hat{f}() per computare \hat{Y} = \hat{f}(X) dato X.
+
+Naturalmente \hat{f}() è una stima, per questa ragione c'è un'errore. L'accuratezza della predizione dipende da due errori:
+	- Errore riducibile nella costruzione del modello
+	- Errori irriducibili, ovvero la varianza di \epsilon
+	
+Assumendo \hat{f}() e X fissi: \[
+	E(Y - \hat{Y})^2 = E[f(X) + \epsilon - \hat{f}(X)]^2 = [f(X) - \hat{f}(X)]^2 + Var(\epsilon)
+\]
+
+\noindent E(X) è il valore atteso di X, Var(X) la varianza di X. Visti in prob&stat.
+
+- Inferenza
+Cercare di capire come cambia Y al cambiamento di X, bisogna conoscere la forma di f(). La relazione è codificata con un modello lineare.
+Bisogna capire anche quali variabili indipendenti sono associate alla risposta e che relazione hanno con la risposta.
+
+Uno scenario tipico è avere dei dati sul quale allenare il modello e un numero di predittori.
+Nello svolgimento del training si va a creare la matrice dei dati dove si hanno dati e predittori in una sola riga, più la risposta. Si avranno tante righe quante saranno le letture.
+
+Lo scopo è trovare una funzione \hat{f}() sicché Y \approx \hat{f}(X) per ogni osservazione (X, Y). Per far così ci sono più modi:
+	1. Metodi parametrici: Fare assunzioni sulla forma di f() e poi trovare una procedura con la quale allenare il modello usando i training data. In particolare, per modelli lineari bisogna stimare un errore per ogni inferenza, il quale si cerca di minimizzare.
+	2. Metodi non parametrici: Non si fanno assunzioni su f() e si cerca di renderla più fitting possibile ai dati usati per il training. Generalmente approssima questi ultimi molto bene, ma richiede un numero molto grande di osservazioni, che può portare a \textbf{Overfitting} (Praticamente sta modificando il modello in funzione degli errori per azzerarli. Più lo fai, più si avrà un nuovo modello distante da quello originale). Si ha quindi un tradeoff tra la "flessibilità" del modello rispetto alla sua interpretabilità.
+	
+Come capire quando un modello è accurato? Non esiste un metodo supremo, perché dipende dal dataset; bisogna verificare quando un modello è più corretto per un dato dataset. La misura usata è quella dell'errore quadratico medio; lo si misura sui training data. Ci interessa tuttavia il test MSE, che è l'errore quadratico medio sui valori che ancora non ho.
+
+(Rivedi meglio il problema dell'overfitting, voglio una definizione buona)
+
+Il test MSE atteso per un vato valore x_0 può essere scomposto nella somma di tre componenti: \[
+	E(y_0 - \hat{f}(x_0))^2 = Var(\hat{f}(x_0)) + [Bias(\hat{f}(x_0))]^2 + Var(\epsilon)
+\]
+Dove:
+	- varianza di \hat{f}(x_0)
+	- bias quadratico di \hat{f}(x_0)
+	- varianza dei termini di errore \epsilon
+	
+La varianza è un valore che indica quanto \hat{f}() cambia in base al dataset. Una maggiore flessibilità del modello porterà a una varianza maggiore.
+L'errore del bias è invece introdotto dalle assunzioni fatte sul modello; modelli più semplici hanno un bias maggiore.
+	In base al comportamento si fa il trade-off detto prima stimando il test MSE con una cross-validation.
+	
+Ci sono più approcci per stimarlo.
+	- Validation set: Dividi a caso l'insieme delle osservazioni in due parti; la prima sarà per il training, la seconda per la validazione. Si fitta poi il modello sull'insieme del training e si valuta l'MSE con il set di validazione.
+	Notare che quest'ultimo non è il test set, dunque l'errore sarà un'approssimazione. Si tratta di un approccio altamente variabile ma che riduce il numero di osservazoini che fittano il modello.
+	
+--- Riprendi da slide 25/43

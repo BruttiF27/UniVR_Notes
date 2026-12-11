@@ -236,100 +236,96 @@ dunque $L = L(G)$, e allora $\exists k\in \mathbb{N}$ tale che: \begin{itemize}
 
 \noindent Per dimostrarlo è necessario prendere un linguaggio $L$ libero da contesto e una grammatica $G$ tale per cui $L = L(G)$, la quale deve essere
 in forma normale di Chomsky. Prendiamo anche $n = |V|$ il totale di simboli non terminali e fissiamo $k = 2^n$ sfruttando il fatto che l'albero di
-derivazione è binario; inoltre, come conseguenza diretta, a partire da $S$ si avrà un'altezza di $2^{h-1}$.\par
-Bisogna trovare una $z\in L$ tale per cui la sua cardialità sia maggiore o uguale a $k$.
+derivazione è binario; come conseguenza diretta, a partire da $S$ si avrà un totale di $2^{n-1}$ nodi.\par
+Bisogna trovare una $z\in L$ tale per cui la sua cardialità sia maggiore o uguale a $k$; considerandola in termini di albero di derivazione notiamo che
+la sua lunghezza corrisponde al numero di foglie $2^{(n+1)-1} = 2^n$ e che l'altezza $h = n+1$ rappresenta il numero di archi. Inoltre, il cammino
+massimo attraverserà $n+2$ nodi e avrà la foglia terminale e $n+1$ nodi etichettati con simboli non terminali. Avendo un numero $n$ di simboli terminali,
+è evidente come nel cammino uno dei non terminali, supponiamo $A$, sia ripetuto due volte, dato il valore dell'altezza, mostrando come sia sempre
+possibile trovare una ripetizione, e quindi che vale la proprietà $\Pi$ per il linguaggio $L$, confermato che è libero da contesto.\par
+Possiamo naturalmente usare il pumping lemma anche per dimostrare che un linguaggio non è libero da contesto, come detto prima, basta negare la tesi e
+dire quindi, $\forall k\in \mathbb{N}$:
+\begin{itemize}
+    \item $\exists z. |z| \geq k$
+    \item $\forall z = uvwxy . |vwx|\leq k, |vx| > 0$
+    \item $\exists i . uv^iwx^iy \notin L$
+\end{itemize}
 
-% TODO Riprendi la dimostrazione, minutaggio 00:19
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Images/PumpingLemmaCF_dem1.png}
+    \caption{Ripetizione di A nell'albero di altezza n+1}
+\end{figure}
 
+\noindent Passiamo ora alle \textbf{proprietà di chiusura}, che mostrano come i linguaggi CF siano chiusi, differentemente rispetto a quelli regolari,
+solo per le operazioni di unione, concatenazione e stella di Kleene. Partiamo da due linguaggi CF $L_1, L_2$; in quanto tali esisteranno anche due
+grammatiche $G_1, G_2$ che li generano, facendo valere $L_1 = L(G_1), L_2 = L_(G_2)$. Per dimostrare ciò è necessario costruire una grammatica che li
+accetta: \begin{itemize}
+    \item \textbf{Chiusura rispetto all'unione}: \begin{equation}
+        \begin{split}
+            L_1 \cup L_2 &\implies G_\nu = \left<V1 \cup V2 \cup \{S\}, T1\cup T2, P_\cup, S\right>\\
+                & P_\cup : \{S \to S_1|S_2\} \cup P_1 \cup P_2; (V1 \cap V2 = \emptyset, T1 \cap T2 = \emptyset)
+        \end{split}
+    \end{equation}
+    \item \textbf{Chiusura rispetto alla concatenazione}: \begin{equation}
+        \begin{split}
+            L_1L_2 &\implies G_. = \left<V1 \cup V2 \cup \{S\}, T1\cup T2, P_., S\right>\\
+		        & P_\nu : P1 \cup P2 \cup \{S \to S_1S_2\}
+        \end{split}
+    \end{equation}
+    \item \textbf{Chiusura rispetto alla stella di Kleene}: \begin{equation}
+        \begin{split}
+            L_1^* &\implies G_* = \left<V1 \cup \{S\}, T1, P_*, S\right>\\
+		        & P_* = P1 \cup \{S \to \epsilon | S_1S\}
+        \end{split}
+    \end{equation}
+\end{itemize}
 
+\noindent Attenzione tuttavia che stiamo ragionando con un insieme di linguaggi finito, perché queste proprietà non sono applicabili con infiniti
+linguaggi: \[
+    \cup_{i\in N} L_i : L_i \text{ tutti CF } \neg\implies \cup_{i\in N} L_i \text{ CF}
+\]
 
-\begin{comment}
-Avendo un numero di 2^n foglie avrò un'altezza di n+1.
-Il cammino massimo sarà invece 2^{(n-1)+1} e attraverserà n+2 nodi. Questo avrà la foglia terminale e n+1 nodi etichettati con simboli non terminali.
+\noindent Infine, i linguaggi liberi da contesto non sono chiusi per \textbf{intersezione} e \textbf{complementazione}; per dimostrare il primo caso
+bisogna formare un'istanza nella quale esistono due linguaggi CF $L_1, L_2$, ma $L_1\cap L_2$ non crea a sua volta un linguaggio CF. Prendiamo quindi
+$L_1 = \{a^ib^ic^j | i,j\in \mathbb{N}\}$, dove $i,j$ non hanno relazione e scriviamo la grammatica $G_1$ con le seguenti produzioni: \begin{itemize}
+    \item $S \to RC$
+    \item $C \to cC | \epsilon$
+    \item $R \to aRb | \epsilon$
+\end{itemize}
 
-Ora, avendo un numero n di simboli terminali, nel cammino almeno un simbolo non terminale è ripetuto due volte. E' impossibile avere tutti non terminali diversi.
-Questo perché abbiamo un numero n+1 di nodi nel cammino. Quel +1 lo fa ripetere almeno uno.
+\noindent Con un processo di minimizzazione otteniamo: \[
+    S \to aRbC \to aaRbbC \to aabbC \to aabbcC \to aabbccC \to aabbcccC \to aabbccc
+\]
 
-% TODO Vedi altro disegnino dell'albero di detivazione (il terzo stavolta, fa vedere il senso della divisione in cinque parti della stringa, wild.)
+\noindent Che è libero da contesto. Facciamo lo stesso per $L_2 = = \{a^jb^ic^i | i,j\in \mathbb{N}\}$ e $G_2$: \begin{itemize}
+    \item $S \to \epsilon | AR$
+    \item $R \to bRc | \epsilon$
+    \item $A \to aA | \epsilon$
+\end{itemize}
 
-- Uso del pumping lemma per dimostrare un Linguaggio non CF
-Il teorema da dimostrare è praticamente la negazione di quello usato per dimostrare che il linguaggio è CF:
-	\forall k\in N
-		\exists z. |z| \geq k
-		\forall z = uvwxy . |vwx|\leq k, |vx| > 0
-		\exists i . uv^iwx^iy \notin L
-		
-% TODO Vedere ulteriore disegnino sulla divisione in cinque parti di z
+\noindent E otteniamo: \[
+    S \to AR \to aAR \to aaAR \to aaaAR \to aaaR \to aaabRc \to aaabbRcc \to aaabbcc
+\]
 
+\noindent Dimostrando che anche $L_2$ è libero da contesto. Se tuttavia prendiamo la loro intersezione: \[
+    L_1 \cap L_2 = \{a^ib^jc^k | a^ib^jc^k \in L_1 e a^ib^jc^k \in L_2\}, \text{ con } \{a^ib^jc^k | j = i e j = k\}
+\]
 
+\noindent È possibile notare dalle condizioni di appartenenza al linguaggio che $i = j = k$, quindi $\{a^ib^jc^k | i=j=k\} = \{a^nb^nc^n | n\in
+\mathbb{N}\}$, dove è evidente che questo non sia un linguaggio libero da contesto.\par
+La dimostrazione della non chiusura per la complementazione $L$ CF $\neg\implies$ $C$ CF è invece banalmente dimostrata grazie alle leggi di De Morgan:
+\[
+    L_1 \cap L_2 = \overline{C_1 \cup C_2}
+\]
 
-
-Lez10 Fondamenti dell'informatica - 10-11-26
-
---- Proprietà di chiusura
-I linguaggi CF sono chiusi, differentemente a quelli regolari, solo per unione, concatenazione e stella di Kleene.
-
-- L_1, L_2 due linguaggi CF allora L_1 \cup L_2 è a sua volta CF, L_1*L_2 pure e L_1^* anche.
-
-- Dim:
-L_1, L_2 sono CF per definizione, allora esistono G_1 e G_2 che generano i due linguaggi, dunque L_1 = L(G_1) e L_2 = L(G_2).
-Qua bisogna costruire una grammatica che effettivamente li accetta.
-
-	- L_1 \cup L_2 \implies G_\nu = <V1 \cup V2 \cup {s}, T1\cup T2, P_\nu, S>
-		P_\nu : {S \to S_1|S_2} \cup P_1 \cup P_2; (V1 \cap V2 = \emptyset, T1 \cap T2 = \emptyset)
-		
-	- L_1L_2 \implies G_. = <V1 \cup V2 \cup {s}, T1\cup T2, P_., S>
-		P_\nu : P1 \cup P2 \cup {S \to S_1S_2}
-		
-	- L_1^* \implies G_* = <V1 \cup {S}, T1, P_*, S>
-		P_* = P1 \cup {S \to \epsilon | S_1S}
-		
-\cup_{i\in N} L_i : L_i tutti CF \neg\implies \cup_{i\in N} L_i CF.
-L'unione quindi non si applica quando i linguaggi sono infiniti.
-
-- I linguaggi CF non sono chiusi per intersezione
-Per dimostrarlo formiamo un caso in cui L_1, L_2 sono due CF, ma L_1 \cap L_2 non crea un linguaggio CF.
-
-Prendiamo L_1 = {a^ib^ic^j | i,j\in N}, dove i e j non hanno relazione. Scriviamo la grammatica G_1 con le seguenti produzioni:
-	- S \to RC
-	- C \to cC | \epsilon
-	- R \to aRb | \epsilon
-	
-Sostituendo, otteniamo:
-	- S \to aRbC
-		\to aaRbbC
-		\to aabbC
-		\to aabbcC
-		\to aabbccC
-		\to aabbcccC
-		\to aabbccc 	// L_1 è quindi CF
-		
-Ora prendiamo L_2 = {a^jb^ic^i | i,j\in N}, con le produzioni:
-	- S \to \epsilon | AR
-	- R \to bRc | \epsilon
-	- A \to aA | \epsilon
-	
-Otteniamo:
-	- S \to AR \to aAR
-		\to aaAR
-		\to aaaAR
-		\to aaaR
-		\to aaabRc \to aaabbRcc \to aaabbcc		// QUindi ancvhe L_2 è CF.
-		
-Se adesso prendiamo L_1 \cap L_2 = {a^ib^jc^k | a^ib^jc^k \in L_1 e a^ib^jc^k \in L_2}, con:
-	- {a^ib^jc^k | j = i e j = k} // Le condizioni j=i e j=k sono richieste dall'appartenenza ai linguaggi rispettivamente.
-
-Da qua troviamo che {a^ib^jc^k | i=j=k} = {a^nb^nc^n | n\in N}, ma non è un linguaggio CF.
-
-- I linguaggi CF non sono chiusi per complementazione, qundi L CF \neg\implies C è CF.
-Questo è dovuto alle leggi di de morgan, dove L_1 \cap L_2 = \overline{C_1 \cup C_2}
-
---- Proprietà di decisione
-	- L(G) = \emptyset è decidibile 			// Dimostrazione banale grazie all'iter di riduzione delle grammatiche, rimuovendo tutti i simboli inutili.
-	- L(G) è finito è problema decidibile 		// Non vederne la dimostrazione, è superflua per quello che mi serve.
-	- L(G) è infinito è problema decidibile		// Ricordo che decidibile si intende poter riportare vero o falso in un numero finito di passi
-	- x\in L(G) è decidibile					// Curiosa questa cosa perché è fondamentalmente il parsing che effettuano i compilatori per capire se la sintassi è corretta.
-\end{comment}
+\noindent Bisogna infine ricordare che non tutti i problemi sono \textbf{decidibili}, ovvero per i quali è possibile riportare vero o falso in un numero
+finito di passi. Ci sono in particolare delle \textbf{proprietà di decisione} per capire quando lo sono; in particolare: \begin{itemize}
+    \item Se $L(G) = \emptyset$, il problema è decidibile. La sua dimostrazione è banale dato l'iter di riduzione delle grammatiche.
+    \item Se $L(G)$ è finito, il problema è decidibile.
+    \item Se $L(G)$ è infinito, il problema è decidibile.
+    \item Se $x\in L(G)$, il problema è decidibile. Un esempio pratico è il lavoro di parsing che fanno i compilatori, per verificare la correttezza
+        sintattica del codice scritto.
+\end{itemize}
 
 %
 
@@ -338,11 +334,13 @@ Questo è dovuto alle leggi di de morgan, dove L_1 \cap L_2 = \overline{C_1 \cup
 
 \begin{comment}
 --- Automi a pila
-Permettono di identificare distinzioni all'interno dei CF che non si noterebbero con le sole grammatiche. Prendiamo un linguaggio CF {a^nb^n | n\in N} non regolare.
+Permettono di identificare distinzioni all'interno dei CF che non si noterebbero con le sole grammatiche. Prendiamo un linguaggio CF {a^nb^n | n\in N}
+non regolare.
 Un DFA non esiste in quanto non regolare. Le produzioni sono:
 	- S \to \epsilon | aSb
 	
-Si aggiunge al nastro dell'automa una stack, che consente di avere una memoria e si aggiungono le operazioni di push (aggiungi un simbolo in cima) e pop (rimuovi un simbolo dalla
+Si aggiunge al nastro dell'automa una stack, che consente di avere una memoria e si aggiungono le operazioni di push (aggiungi un simbolo in cima) e
+pop (rimuovi un simbolo dalla
 cima).
 
 % TODO Vedi disegnino del nastro
@@ -418,3 +416,5 @@ Per completezza, le grammatiche dipendenti da contesto hanno un nastro capace di
 	- cC \to cc
 	- aB \to ab
 \end{comment}
+
+% Qui sei arrivato a lez12

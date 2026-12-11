@@ -27,8 +27,8 @@
 \contentsline {paragraph}{Eliminazione delle $\epsilon $-produzioni:}{26}{}%
 \contentsline {paragraph}{Eliminazione delle produzioni unitarie:}{27}{}%
 \contentsline {section}{\numberline {4.3}Pumping Lemma e proprietà di chiusura}{28}{}%
-\contentsline {section}{\numberline {4.4}Automi a pila}{28}{}%
-\contentsline {section}{\numberline {4.5}Classificazione di Chomsky}{28}{}%
-\contentsline {chapter}{\numberline {5}Teoria della calcolabilità}{29}{}%
-\contentsline {section}{\numberline {5.1}Meet and fuck kingdom, steve}{29}{}%
-\contentsline {section}{\numberline {5.2}Meet 'n HUH!?}{29}{}%
+\contentsline {section}{\numberline {4.4}Automi a pila}{31}{}%
+\contentsline {section}{\numberline {4.5}Classificazione di Chomsky}{31}{}%
+\contentsline {chapter}{\numberline {5}Teoria della calcolabilità}{32}{}%
+\contentsline {section}{\numberline {5.1}Meet and fuck kingdom, steve}{32}{}%
+\contentsline {section}{\numberline {5.2}Meet 'n HUH!?}{32}{}%

@@ -1,0 +1,91 @@
+\section{Filtraggio spaziale e convoluzione 2D}
+Una comune elaborazione che si applica alle immagini digitali è quella del \textbf{filtraggio}, fondata sul concetto di sistema spiegato nei precedenti
+capitoli; a partire da un'immagine di input, sulla quale è applicato l'operatore, detto \textbf{filtro}, risulterà un determinato output. In
+particolare, questi possono concernere l'intera immagine iniziale (filtro globale) come anche un'area specifica o un punto preciso (filtro puntuale).
+Una prima classe di filtri degni di nota sono quelli \textbf{spaziali}, i quali riportano un output considerando alcuni elementi: \begin{itemize}
+    \item Valori dei singoli pixel e di quelli nel loro intorno, provenienti dall'immagine di input.
+    \item Valori dei pixel nel filtro, detti \textbf{coefficienti}, corrispondenti a quelli dell'immagine iniziale.
+\end{itemize}
+
+\noindent Il filtro prende la forma di una sotto-immagine la cui dimensione è uguale a quella dell'intorno ed è centrato nel pixel di input che si
+sta considerando, è chiaro che i filtri spaziali sono quindi caratterizzati dai propri coefficienti e, cambiandoli, varia di conseuenza l'effetto
+applicato sull'immagine iniziale.\par
+Il processo di filtraggio consiste nel fare scorrere il filtro da pixel a pixel nell'immagine di input, la cui risposta per ogni posizione $(x,y)$ è
+data dalla somma dei prodotti tra i coefficienti e i pixel corrispondenti senza un ordine particolare\footnote{Questo perché il filtraggio opera solo
+sui valori di input, per evitare di riportare pixel filtrati più volte.}; si considera quindi il sottospazio con tutte le possibili combinazioni: lo
+\textbf{span}. Formalmente, abbiamo un'immagine digitale sotto forma di griglia di valori $I(r,c)$ e il kernel filtro $K$ come la seguente griglia più
+piccola: \[ K = \begin{bmatrix}
+    k_{-1, -1} & k_{-1, 0} & k_{-1, 1}\\
+    k_{0, -1} & k_{0, 0} & k_{0, 1}\\
+    k_{1, -1} & k_{1, 0} & k_{1, 1}
+\end{bmatrix} \]
+
+\noindent Se la finestra è centrata in posizione $(r,c)$, l'immagine di output risultante $O(r,c)$ è data dalla somma dei prodotti tra i coefficienti
+del kernel e le posizioni considerate dell'immagine iniziale: \[
+    O(r,c) = \sum_{i=-1}^1\sum_{j=-1}^1 K(i,j)\cdot I(r+i, c+j)
+\]
+
+\noindent È evidente il collegamento con la \textbf{convoluzione}; nel dominio continuo un'immagine bidimensionale è modellata da una funzione $f(x,y)$
+e il filtro da una $h(u,v)$, la cui convoluzione è definita come: \[
+    g(x,y) = \iint_{-\infty}^{+\infty} h(u,v)\cdot f(x - u, y - v) dudv
+\]
+
+\noindent La cui formula discreta è ottenibile campionando in primo luogo le funzioni continue su una griglia con spaziatura unitaria: \[
+    f(r,c) = f(x,y)\big|_{x = c, y = r}\qquad h(i,j) = h(u,v)\big|_{u = j, v = i}
+\]
+
+\noindent E come secondo passaggio rimpiazzare gli integrali con sommatorie, applicate su un filtro supportato da $[-a, a]\times [-b, b]$, che riporta:
+\[
+    g(r,c) = \sum_{i = -a}^a\sum_{j = -b}^b h(i,j)\cdot f(r-i, c-j)
+\]
+
+\noindent Rinominando $f$ come l'immagine di input $I$, $h$ come il kernel filtro $K$ e $g$ come l'output $O$, otteniamo: \[
+    O(r,c) = \sum_{i = -a}^a\sum_{j = -b}^b K(i,j)\cdot I(r-i, c-j)
+\]
+
+\noindent Che è un'approssimazione a una convoluzione continua con una somma di Riemann. Se consideriamo spaziature della griglia $\Delta_x, \Delta_y$,
+la somma includerà anche un fattore coi medesimi valori. Naturalmente, in caso di spazi unitari, tali valori saranno uguali a $1$. Molte librerie usano
+tuttavia la \textbf{cross-correlation}, la quale non riflette l'intorno dell'immagine: \[
+    O(r,c) = \sum_{i = -a}^a\sum_{j = -b}^b K(i,j)\cdot I(r+i, c+j)
+\]
+
+\noindent Queste due ultime formule differiscono nel modo in cui i coefficienti sono accoppiati con i pixel di intorno nell'immagine, ma coincidono
+quando il kernel è simmetrico sotto una rotazione di $180^\circ$. Tutto questo per dire che il filtraggio lineare-spaziale connette lo spazio continuo a
+quello frequenziale e fornisce un metodo per computare la convoluzione dell'immagine digitale, facendo come conseguenza diretta valere l'omonimo teorema:
+\[
+    I*K = Four(I)\cdot Four(K)
+\]
+
+\noindent Come ultima cosa, nella pratica è comune avere un filtro che sfora i confini dell'immagine. Per semplicità computazionale viene aggiunto
+del padding con valore zero come contorno, sicché risulti ininfluente.
+
+%
+
+\section{Filtri lineari standard}
+Questa sezione è dedicata all'introduzione dei tre filtri lineari standard fondamentali e relativi concetti utili di cui fanno uso.
+
+\paragraph{Filtro media:} Rimpiazza i valori dei pixel in input con la media dei pixel in una finestra di intorno. Ne consegue che ogni pixel nella
+finestra otterrà pesi uguali. Supponendo un $K\in \mathbb{R}^{3\times 3}$, il filtro ha forma: \[ K = \begin{bmatrix}
+    1 & 1 & 1\\
+    1 & 1 & 1\\
+    1 & 1 & 1
+\end{bmatrix} \]
+
+\noindent Nella pratica applica uno smoothing delle immagini. Più grande è il filtro, più sfocata sarà l'immagine, in quanto sarà perso più contenuto
+frequenziale.
+
+\paragraph{Filtro gaussiano:} Applica uno smoothing sull'immagine dando più peso ai valori che si trovano al centro della funzione gaussiana 2D. La
+forma del filtro è data da: \[
+	K(i,j) = \frac{1}{Z} exp \left(-\frac{i^2 + j^2}{2\sigma^2}\right)
+\]
+
+\noindent Dove $\sigma$ controlla quanto soino estesi i pesi e $Z$ li normalizza sicché la sommatoria di ogni cella sia $1$. Più alto è $\sigma$, più
+sfocata sarà l'immagine.
+
+\paragraph{Filtro di Sobel:} Prima di introdurre il filtro è necessario parlare di \textbf{derivate delle immagini}; grazie alle quali è possibile
+sapere quanto un pixel cambia valori spostandosi dalla sua posizione attuale a un'altra e di conseguenza quanta \textbf{discontintuità} c'è. Esiste
+una formula per ogni asse: \[
+    \frac{\partial I}{\partial x} \approx \frac{I(r,c+1) - I(r,c-1)}{2}\qquad \frac{\partial I}{\partial y} \approx \frac{I(r+1, c) - I(r-1, c)}{2}
+\]
+
+% Il professore deve finire di spiegare le derivate e introdurre il filtro di Sobel

@@ -31,10 +31,15 @@
 \contentsline {paragraph}{Prodotto vettoriale e matrice del prodotto vettoriale:}{31}{}%
 \contentsline {paragraph}{Vettorizzazione e vec-trick:}{32}{}%
 \contentsline {section}{\numberline {3.3}Triangolazione}{32}{}%
-\contentsline {chapter}{\numberline {4}Filtri, edge e contorni}{34}{}%
-\contentsline {chapter}{\numberline {5}Segmentazione}{35}{}%
-\contentsline {chapter}{\numberline {6}Operatori morfologici}{36}{}%
-\contentsline {chapter}{\numberline {7}Utilizzo dell'AI}{37}{}%
-\contentsline {section}{\numberline {7.1}Riconoscimento e collegamento AI}{37}{}%
-\contentsline {section}{\numberline {7.2}Acquisizione e immagini range}{37}{}%
-\contentsline {section}{\numberline {7.3}Feature detection and matching}{37}{}%
+\contentsline {chapter}{\numberline {4}Filtri di immagini}{34}{}%
+\contentsline {section}{\numberline {4.1}Filtraggio spaziale e convoluzione 2D}{34}{}%
+\contentsline {section}{\numberline {4.2}Filtri lineari standard}{36}{}%
+\contentsline {paragraph}{Filtro media:}{36}{}%
+\contentsline {paragraph}{Filtro gaussiano:}{36}{}%
+\contentsline {paragraph}{Filtro di Sobel:}{36}{}%
+\contentsline {chapter}{\numberline {5}Segmentazione}{37}{}%
+\contentsline {chapter}{\numberline {6}Operatori morfologici}{38}{}%
+\contentsline {chapter}{\numberline {7}Utilizzo dell'AI}{39}{}%
+\contentsline {section}{\numberline {7.1}Riconoscimento e collegamento AI}{39}{}%
+\contentsline {section}{\numberline {7.2}Acquisizione e immagini range}{39}{}%
+\contentsline {section}{\numberline {7.3}Feature detection and matching}{39}{}%

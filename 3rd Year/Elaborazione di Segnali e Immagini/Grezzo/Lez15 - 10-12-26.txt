@@ -1,0 +1,73 @@
+Lez15 Elaborazione segnali e immagini - 10-12-26
+
+--- Piccola esercitazione sulla triangolazione
+Crea una P' usando la K_2[R_1t_1] e un P'' usando K_1[R_2t_2]
+
+1. Ricava P_1 e P_2 con metodi di calibrazione diretti e le loro matrici di calibrazione .mat.
+2. Usa art per entrambe per ottenere i valori intrinseci ed estrinseci
+
+--- Filtri di immagini
+Partiamo da un'immagine che vogliamo trasformare; applicheremo un filtro che produrrà un determinato output.
+
+Fun fact: Filtro globale (considera l'intera immagine) - puntuale (considera solo un punto)
+
+Una classe di filtri importanti sono quelli spaziali, i quali si basano su proprietà locali del pixel. L'immagine filtrata dipenderà dal pixel di partenza ma anche dal suo intorno (insieme di vicinanza) locale.
+Questo può essere considerato come sub-immagine di dimensione dell'intorno relativa al pixel sul quale sto lavorando.
+
+L'insieme di vicinanza è quindi determinato da tale sottoimmagine, di norma chiamata filtro, maschera, kernel, template o finestra, i cui valori si riferiscono come coefficienti.
+Un filtro spaziale è quindi caratterizzato dagli elementi della sottoimmagine. Cambiandoli, cambia l'effetto del filtro sull'immagine. La modalità di utilizzo del filtro è indipendente dai coefficienti.
+
+- Filtri lineari-spaziali
+Il processo muove il filtro da punto a punto nell'immagine. In ogni punto x,y, la risposta del filtro in quel punto è data dalla somma dei prodotti dei coefficienti del filtro e i pixel nell'area corrispondente, spannati dalla maschera filtrata.
+
+Formalmente, abbiamo un'immagine I come griglia di valori del pixel I(r,c) e il kernel è una griglia più piccola di pesi K.
+
+% TODO riprendi matrice a slide 6
+
+Se la finestra è centrata in posizione r,c, l'immagine filtrata risultante O(r,c) è: \[
+	O(r,c) = \sum_{i=-1}^1\sum_{j=-1}^1 K(i,j)\cdot I(r+i, c+j)
+\]
+
+\noindent Notare che l'ordine col quale scorre il filtro sull'immagine di input non ha importanza, perché lavora sempre e solo sui valori di input e non quelli modificati, altrimenti si avrebbero punti filtrati più volte con una singola operazione.\par 
+Questo è un modo con il quale si possono creare classi di filtri, perché posso definire l'effetto del filtro.
+
+Questo modus operandi ricorda la convoluzione; possiamo infatti estendere la sua definizione da 1d a 2d, avendo un integrale per direzione: \[
+	g(x,y) = \int\int_{-\infty}^{+\infty} h(u,v) f(x - u, y - v) dudv
+\]
+
+\noindent Per ottenere la formula discreta, si deve campionare le funzioni continue su una griglia con spaziatura unitaria e si rimpiazzano gli integrali con sommatorie sopra un filtro finito.
+
+% TODO Riprendi tre formule nella seconda slide di image convolution
+
+Rinominando f come l'immafgine I, h come il kernel K e g come l'output O otteniamo infatti la formula del filtro spaziale-lineare di prima.
+
+Molte librerie usano tuttavia la cross-correlation, che non riflette l'intorno dell'immagine. La forma di prima e quella della cross-correlation differiscono nel modo in cui i pesi del kernel sono accoppiati con i pixel di intorno dell'immaginew. Coincidono quando il kernel è simmetrico sotto una rotazione di 180°.
+
+Il filtraggio lineare-spaziale ci dà un metodo per computare la convoluzione dell'immagine discreta. Questo connette il filtraggio nel dominio dello spazio ocn quello nel dominio delle frequenze, rendendo valido il teorema della convoluzione. \[
+	I*K = Four(I)\cdot Four(K)
+\]
+
+\noindent Ovvero convoluzione nel tempo è moltiplicazione nelle frequenze, etc, etc.
+Nella pratica, avendo per esempio una matrice 3x3, essendo che andrebbe a sforare i confini della matrice si aggiunge del padding con valore del pixel uguale a zero, così da risultare ininfluente.
+
+Insomma, il filtro è una submatrice con determminati coefficienti, i quali sono applicati nell'immagine di input. Questo è applicato per un determinato insieme di pixel.
+
+--- Filtro media
+Rimpiazza ogni pixel con la media dei pixel in una finestra di intorno. Ogni pixel nella finestra ottiene pesi uguali. Per esempio, per un K\in R^{3x3}, si avrà una matrice con 9 celle e tutti i valori a 1.
+Nella pratica causa smoothing dell'immagini; più "forte" è, più blurrata sarà l'immagine, perché è perso il contenuto frequenziale.
+
+--- Filtro gaussiano
+Smootha un'immagine mediando pixel vicini con pesi non uguali; i pixel vicino al centro della gaussiana avranno più peso e viceversa.
+I pesi formano una gaussiana 2D: \[
+	K(i,j) = \frac{1}{Z} exp (-\frac{i^2 + j^2}{2\sigma^2})
+\]
+
+\noindent Dove \sigma controlla quanto soino estesi i pesi e Z li normalizza sicché la sommatoria di ogni cella sia 1. Più alto è il sigma, più blurrata sarà l'immagine.
+
+--- Derivate dell'immagine
+Quanto un pixel cambia nello spostarsi da dove si trova a uno vicino. Si vuole vedere in pratica quanta discontinuità c'è.
+Si prende il valore iniziale e quello dove si vuole vedere la discontintuità; esiste suna formula per l'asse x e l'asse y.
+
+% TODO recupera due formule di image derivatives
+
+Queste operazioni sono condensabili in matrici.

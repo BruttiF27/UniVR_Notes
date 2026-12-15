@@ -1,1 +1,37 @@
 Lez12 Intelligenza artificiale - 12-11-26
+
+--- Concetti di logica necessari
+Presentiamo ora alcuni concetti fondamentali della logica matematica necessari per poter comprendere a fondo il funzionamento degli agenti logici:
+
+\paragraph{Equivalenza logica:} Due proposizioni equivalgono logicamente se e solo se sono vere negli stessi modelli: \[
+    \alpha \equiv \beta \iff \alpha \vDash \beta \land \beta \vDash \alpha
+\]
+
+\paragraph{Validità e soddisfacibilità:} Una proposizione è valida se è vera per ogni modello; concetto connesso all'inferenza mediante il teorema di deduzione: \[
+    KB \vDash \alpha \iff KB \implies \alpha
+\]
+
+\noindent Inoltre, una proposizione è detta soddisfacibile quando è vera in qualche modello, mentre se in nessun modello è vera, si dice insoddisfacibile. La connessione all'inferenza è data dalla riduzione ad assurdo, che rende possibile derivare qualunque cosa da un assurdo: \[
+    KB \vDash \alpha \iff (KB \land \neg\alpha) \text{ è insoddisfacibile}
+\]
+
+\noindent Il sistema di inferenze è il medesimo della deduzione naturale studiato in logica; rispiegarlo qua esula dalla dispensa. Basta sapere che un sistema deduttivo deve rispettare la \textbf{correttezza} delle regole di deduzione, essere \textbf{completo} e accettare una derivazione per la quale valga la riduzione ad assurdo.\par
+Detto ciò, gli algoritmi di \textbf{forward} e \textbf{backward reasoning} sono corretti, completi e di complessità polinomiale per un ristretto insieme di proposizioni logiche, i quali fanno uso del seguente algoritmo risolutivo di tesi in una forma accettata dalla logica proposizionale: \begin{algorithm}[h]
+    \caption{PL-Resolution(KB, $\alpha$) \textbf{returns} true or false}
+    \begin{algorithmic}[i]
+        \State clauses $\gets$ set of clauses in CNF representation of $KB \land \neg\alpha$
+        \State new $\gets$ \{\}
+        \Loop
+            \For{each $C_i, C_j$ in clauses}
+                \State resolvents $\gets$ PL-Resolve($C_i, C_j$)
+                \If{resolvents contains the empty clause}
+                    \State \textbf{return true}
+                \EndIf
+                \State new $\gets$ new $\cup$ resolvents
+            \EndFor
+            \If{new $\subseteq$ clauses} \textbf{return} false
+            \EndIf
+            \State clauses $\gets$ clauses $\cup$ new
+        \EndLoop
+    \end{algorithmic}
+\end{algorithm}

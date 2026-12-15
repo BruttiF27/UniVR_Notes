@@ -51,11 +51,102 @@ andare avanti a tentoni non sia ideale per risolvere il problema in modo affidab
 %
 
 \section{Rappresentazione della conoscenza}
+Qui entrano in gioco i \textbf{modelli logici}: mondi strutturati formalmente rispetto a quali verità possono essere stimate. Diciamo $m$ modello di una
+proposizione $\alpha$ quando questa è vera nel primo, con $M(\alpha)$ l'insieme di tutti i modelli di $\alpha$. In un contesto tale, la proposizione è
+conseguenza logica della KB se e solo se il modello della base di conoscenza è sottoinsieme di quello di tutti i modelli di $\alpha$, formalmente: \[
+    KB \vDash \alpha \iff M(KB) \subseteq M(\alpha)
+\]
 
-% TODO Riprendi da proof methods, è la Lez11, slide 39. Sì, potrei essere un pò indietro.
+\noindent Quindi l'agente dovrà considerare i modelli possibili in base alla posizione corrente e facendo assunzioni sulle posizioni dei pozzi. Data la
+KB, che fornisce (tra l'altro) le caratteristiche dei pozzi, ne deduce che potrebbe averne uno nella casella sopra o a destra grazie a una
+\textbf{derivazione} data da una procedura $i$.\par
+Prendiamo un esempio pratico: sia $P_{i,j}$ vera se c'è un pozzo in $[i,j]$ e $B_{i,j}$ se c'è brezza in $[i,j]$, ne ricaviamo una serie di fatti: \[
+    R_1: \neg P_{1,1}\qquad R_2: \neg B_{1,1}\qquad R_3:B_{2,1}
+\]
 
-$\vDash, \vdash$
+\noindent La caratteristica che i pozzi creano brezze nelle caselle adiacenti è poi data da: \[
+    R_4:B_{1,1} \iff (P_{1,2}\lor P_{2,1})\qquad R_5:B_{2,1} \iff (P_{1,1}\lor P_{2,2}\lor P_{3,1})
+\]
+
+\noindent Ora resta da capire in che modo sono effettivamente fatte queste inferenze. Date le regole della logica proposizionale, le dimostrazioni
+devono essere corrette e complete; il seguente algoritmo grantisce il rispetto degli omonimi teoremi: \begin{algorithm}[h]
+    \caption{TT-Entails(KB, $\alpha$) \textbf{returns} true or false}
+    \begin{algorithmic}[i]
+        \State symbols $\gets$ list of the proposition symbols in KB and $\alpha$
+        \State \textbf{return} TT-Check-All(KB, $\alpha$, symbols, [])
+    \end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+    \caption{TT-Check-All(KB, $\alpha$, symbols, model) \textbf{returns} true or false}
+    \begin{algorithmic}[i]
+        \If{Empty(symbols)}
+            \If{PL-True(KB, model)} \textbf{return} PL-True($\alpha$, model)
+            \Else \textbf{return} true
+            \EndIf
+        \Else
+            \State P $\gets$ First(symbols); rest $\gets$ Rest(symbols)
+            \State \textbf{return} TT-Check-All(KB, $\alpha$, rest, Extend(P, true, model)) \textbf{and} TT-Check-All(KB, $\alpha$, rest,
+                Extend(P, false, Model))
+        \EndIf
+    \end{algorithmic}
+\end{algorithm}
+
+\noindent La cui complessità temporale è $O(2^n)$ per $n$ simboli; è un problema co-NP-completo. Passando ora alle metodologie di dimostrazione, ne
+esistono due tipi principali: \begin{itemize}
+    \item \textbf{Model checking}: Presenta un'enumerazione di tavole di verità, un backtracking migliore e ricerche euristiche nello spazio del modello
+        che sono corrette, ma non complete.
+    \item \textbf{Applicazione di regole di inferenza}: Presenta una generazione corretta di nuove proposizioni partendo dalle prime e la dimostrazione
+        ha forma di una sequenza di applicazioni di regole di inferenza, generalmente rappresentata in una \textbf{forma normale} (CNF). Tali regole
+        si traducono nel codice in operatori all'interno degli algoritmi di ricerca.
+\end{itemize}
+
+\noindent È necessario per comprendere a fondo il funzionamento degli agenti logici avere presente alcuni concetti fondamentali della logica matematica:
+\begin{itemize}
+    \item \textbf{Equivalenza logica}: Due proposizioni equivalgono logicamente se e solo se sono vere negli stessi modelli: \[
+            \alpha \equiv \beta \iff \alpha \vDash \beta \land \beta \vDash \alpha
+        \]
+    \item \textbf{Validità e soddisfacibilità}: Una proposizione è valida se è vera per ogni modello; concetto connesso all'inferenza mediante il
+        teorema di deduzione: \[
+            KB \vDash \alpha \iff KB \implies \alpha
+        \]
+        \noindent Inoltre, una proposizione è detta soddisfacibile quando è vera in qualche modello, mentre se in nessun modello è vera, si dice
+        insoddisfacibile. La connessione all'inferenza è data dalla riduzione ad assurdo, che rende possibile derivare qualunque cosa da un assurdo: \[
+            KB \vDash \alpha \iff (KB \land \neg\alpha) \text{ è insoddisfacibile}
+        \]
+\end{itemize}
+
+\noindent Il sistema di inferenze, detto anche \textbf{sistema deduttivo}, è la struttura usata nella deduzione naturale studiata in logica; rispiegarlo
+esula dalla dispensa. Basta sapere che tale sistema deve rispettare la \textbf{correttezza} delle regole di deduzione, essere \textbf{completo} e
+accettare una derivazione per la quale valga la riduzione ad assurdo.
 
 %
 
-\section{Pianificazione automatica}
+\section{Risoluzione dei problemi}
+Gli algoritmi risolutivi per i problemi in cui è applicato un agente con una KB si basano tutti sulle regole della deduzione naturale, la cui tesi è
+naturalmente in una forma accettata dalla logica proposizionale. In pseudocodice è: \begin{algorithm}[h]
+    \caption{PL-Resolution(KB, $\alpha$) \textbf{returns} true or false}
+    \begin{algorithmic}[i]
+        \State clauses $\gets$ set of clauses in CNF representation of $KB \land \neg\alpha$
+        \State new $\gets$ \{\}
+        \Loop
+            \For{each $C_i, C_j$ in clauses}
+                \State resolvents $\gets$ PL-Resolve($C_i, C_j$)
+                \If{resolvents contains the empty clause}
+                    \State \textbf{return true}
+                \EndIf
+                \State new $\gets$ new $\cup$ resolvents
+            \EndFor
+            \If{new $\subseteq$ clauses} \textbf{return} false
+            \EndIf
+            \State clauses $\gets$ clauses $\cup$ new
+        \EndLoop
+    \end{algorithmic}
+\end{algorithm}
+
+
+
+
+\begin{comment}
+
+\end{comment}

@@ -67,4 +67,7 @@ Prendiamo un esempio pratico: sia $P_{i,j}$ vera se c'è un pozzo in $[i,j]$ e $
     \end{algorithmic}
 \end{algorithm}
 
-\noindent La complessità temporale è $O(2^n)$ per $n$ simboli; è co-NP-completo.
+\noindent La complessità temporale è $O(2^n)$ per $n$ simboli; è un problema co-NP-completo. Passando ora alle metodologie di dimostrazione, ne esistono due tipi principali: \begin{itemize}
+    \item \textbf{Model checking}: Presenta un'enumerazione di tavole di verità, un backtracking migliore e ricerche euristiche nello spazio del modello che sono corrette, ma non complete.
+    \item \textbf{Applicazione di regole di inferenza}: Presenta una generazione corretta di nuove proposizioni partendo dalle prime e la dimostrazione ha forma di una sequenza di applicazioni di regole di inferenza, generalmente rappresentata in una \textbf{forma normale} (CNF). Queste di norma sono date dagli operatori negli algoritmi di ricerca.
+\end{itemize}

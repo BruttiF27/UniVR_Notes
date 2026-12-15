@@ -22,6 +22,6 @@
 \contentsline {chapter}{\numberline {3}Agenti logici}{25}{}%
 \contentsline {section}{\numberline {3.1}Agenti basati sulla conoscenza}{25}{}%
 \contentsline {section}{\numberline {3.2}Rappresentazione della conoscenza}{27}{}%
-\contentsline {section}{\numberline {3.3}Pianificazione automatica}{27}{}%
-\contentsline {chapter}{\numberline {4}Conoscenza incerta}{28}{}%
-\contentsline {chapter}{\numberline {5}Apprendimento automatico}{29}{}%
+\contentsline {section}{\numberline {3.3}Risoluzione dei problemi}{29}{}%
+\contentsline {chapter}{\numberline {4}Conoscenza incerta}{30}{}%
+\contentsline {chapter}{\numberline {5}Apprendimento automatico}{31}{}%

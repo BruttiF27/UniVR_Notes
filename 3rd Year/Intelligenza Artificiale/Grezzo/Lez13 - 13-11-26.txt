@@ -1,1 +1,29 @@
 Lez13 Intelligenza artificiale - 13-11-26
+
+--- Forward e backward chaining
+\noindent Esistono inoltre gli algoritmi di \textbf{forward} e \textbf{backward chaining}, di complessità temporale lineare e la cui KB è data da una congiunzione di \textbf{clausole di Horn}: simboli proposizionali o congiunzioni di simboli che ne implicano un altro, come per esempio: \[
+    C\land (B\implies A) \land (C\land D \implies B)
+\]
+
+\noindent L'algoritmo di \textbf{forward chaining} si pone l'idea di applicare una qualunque regola le cui premesse sono soddisfatte nella KB e aggiungervi la conclusione fin quando non è trovato l'elemento (query) di nostro interesse, $q$: \begin{algorithm}[h]
+    \caption{PL-FC-Entails(KB, q) \textbf{returns} true or false}
+    \begin{algorithmic}[i]
+        \While{agenda is not empty}
+            \State p $\gets$ Pop(agenda)
+            \If{not inferred[p]}
+                \State inferred $gets$ true
+                \For{each Horn Clause c in whose premise p appears}
+                    \State decrement count[c]
+                    \If{count[c] = 0}
+                        \If{Head[c] = q} \textbf{return} true
+                        \EndIf
+                        \State Push(Head[c], agenda)
+                    \EndIf
+                \EndFor
+            \EndIf
+        \EndWhile
+        \State \textbf{return} false
+    \end{algorithmic}
+\end{algorithm}
+
+\noindent Dove le variabili locali sono \textit{count}, una tabella i cui indici sono dati dalla clausola, inizialmente rappresentante il numero di premesse, \textit{inferred}, un'altra tabella i cui indici sono dati dai simboli, dove ogni entry è inizialmente impostata su falso, e \textit{agenda}, una lista di simboli, inizialmente quelli conosciuti nella KB.

@@ -1,0 +1,86 @@
+\section{Operatori}
+L'algebra relazionale è un insieme di \textbf{operatori} applicati su \textbf{relazioni}, i quali possono essere unari o binari e sono annotati
+rispettivamente come: \[
+    op_{\text{params}}(r_1) \to r_2\qquad r_1op_{\text{params}}r_2\to r_3
+\]
+
+\noindent Per i quali è presente un'ulteriore classificazione: in primo luogo quella \textbf{funzionale} distingue gli operatori insiemistici, specifici
+o di giunzione tra relazioni, mentre in secondo luogo quella in base alla \textbf{derivabilità} distingue tra operatori di base e derivati. Bisogna
+inoltre considerare che le relazioni, in quanto insiemi di tuple con stessi attributi (\textbf{omogenee}), è possibile applicare loro le operazioni 
+insiemistiche solamente se appartengono a uno stesso schema.
+
+\paragraph{Operatori insiemistici:} Date due relazioni $r_1, r_2$ sullo stesso schema $X$ definiamo operatori di \textbf{base}: \begin{itemize}
+    \item \textbf{Unione}: $r_1\cup r_2 = r_3 = \{t|t \in r_1\lor t\in r_2\}$.
+    \item \textbf{Differenza}: $r_1 - r_2 = r_3 = \{t|t \in r_1 \land t\notin r_2\}$
+\end{itemize}
+
+\noindent E gli operatori \textbf{derivati}, ottenuti utilizzando i precedenti, come per l'intersezione $r_1\cap r_2 = r_1 - (r_1 - r_2)$. 
+
+\paragraph{Operatori specifici:} Data una relazione $r$ sullo schema $X = \{A_1, ..., A_n\}$, definiamo operatori di \textbf{base}: \begin{itemize}
+    \item \textbf{Ridenominazione}: Cambia il nome degli attributi di una relazione. Dato un insieme di attributi $Y = \{B_1, ..., B_n\}$ con
+        cardinalità uguale a quella dello schema $X$, vale: \[
+            \rho_{A_1, ..., A_n} \to _{B_1, ..., B_n}(r_1) = r_2
+        \]
+        \noindent Le cui istanze sono rappresentate come: \[
+            r_2 = \{t| \exists t'\in r_1 : \forall i\in [1..n] : t[B_j]=t'[A_i]\}
+        \]
+    \item \textbf{Selezione}: Estrae le tuple che soddisfano una certa condizione da una relazione. Annotati con: \[
+            \sigma_F(r_1) = r_2 = \{t|t\in r_1\land F(t)\}
+        \]
+        \noindent Dove $F(t)$ è una formula proposizionale per cui la tupla $t$ rende vera $F$. Si ottiene combinando connettivi logici e condizioni
+        atomiche come $A\theta B$ o $A\theta c$, dove: \[
+            A,B\in X\qquad \theta\in \{<, =, >, \neq, \geq, \leq\}\qquad c \text{ costante} \in DOM(A)
+        \]
+        \noindent In particolare, diciamo che una formula $A\theta B$ è vera su $t$ se $t[A]\theta t[B]$, e $A\theta c$ lo è quando $t[A]\theta c$.
+    \item \textbf{Proiezione}: Riduce le tuple di una relazione in verticale, producendo un sottoinsieme con meno attributi rispetto a quelli originali.
+        Dato $Y = \{A_1, ..., A_m\}$ sottoinsieme degli attributi dello schema $X$, vale: \[
+            \Pi_Y(r_1) = r_2 = \{t|\exists t' \in r_1 : t'[Y] = t\}
+        \]
+        \noindent $t'[Y]$ indica una tupla $t_0$ su $Y$ per cui vale: \[
+            \forall A_i\in Y : t_0[A_i] = t'[A_i]
+        \]
+\end{itemize}
+
+\noindent Naturalmente ogni operatore ha una cardinalità per indicare il numero di tuple sul quale opera; in particolare, per quelli insiemistici, 
+valgono: \begin{itemize}
+    \item \textbf{Unione}: $max(|r_1|, |r_2|) \leq |r_1\cup r_2| \leq |r_1| + |r_2|$
+    \item \textbf{Differenza}: $0 \leq |r_1 - r_2| \leq |r_1|$
+    \item \textbf{Intersezione}: $0 \leq |r_1 \cap r_2| \leq min(|r_1|, |r_2|)$
+\end{itemize}
+
+\noindent Mentre per quelli specifici abbiamo: \begin{itemize}
+    \item \textbf{Selezione}: $0 \leq |\sigma_F(r_1)| \leq |r_1|$
+    \item \textbf{Proiezione}: $min(|r_1|, 1) \leq |\Pi_Y(r_1)| \leq |r_1|$, con $|\Pi_Y(r_1)| = |r_1|$, se $Y$ è una superchiave per $r_1$.
+\end{itemize}
+
+\paragraph{Operatori di giunzione:} Date due relazioni $r_1, r_2$ di schema $X_1, X_2$ rispettivamente, gli operatori di giunzione (\textbf{JOIN})
+generano tuple $t$ nella relazione risultante a partire dalle coppie $(t_1, t_2)\in r_1\times r_2$ che soddisfano una determinata condizione, detta
+\textbf{predicato di join}.\par
+L'operatore di base è il \textbf{join naturale}, il cui predicato è implicito si basa sugli attributi comuni dalle due relazioni e corrisponde a una
+condizione di uguaglianza tra di essi. Ciò rende l'operatore dipendente dallo schema $X_1 \cup X_2$: \[
+    r_1 \Join r_2 = r_3 = {t|\exists t_1\in r_1 : \exists t_2\in r_2 : t[X_1]=t_1 \land t[X_2]=t_2}
+\]
+
+\noindent Il join naturale detiene anche alcune proprietà come \textbf{commutatività} e \textbf{associatività}; se poi $r_1, r_2$ hanno lo stesso
+schema, vale: \[
+    r_1 \Join r_2 = r_1 \cap r_2
+\]
+
+\noindent Mentre se non hanno attributi comuni l'operatore equivarrà a un prodotto cartesiano che riporterà tutte le possibili coppie: \[
+    r_1 \Join r_2 = r_1 \times r_2
+\]
+
+\noindent Tale operatore si dice \textbf{completo} se tutte le tuple di $r_1(r_2)$ contribuiscono a generare almeno una tupla del join: \[
+    \forall t_1\in r_1: \exists t\in r_1 \Join r_2 : t[X_1] = t_1 \land \forall t_2\in r_2: \exists t\in r_1 \Join r_2 : t[X_2] = t_2
+\]
+
+\noindent Se non è completo, le tuple che non contribuiscono al risultato si dicono penzolanti (\textbf{dangling tuples}). Per questo operatore valgono
+le seguenti cardinalità: \begin{itemize}
+    \item Generalmente: $0 \leq |r_1 \Join r_2| \leq |r_1|\cdot |r_2|$
+    \item Se completo: $max(|r_1|, |r_2|) \leq |r_1| \Join |r_2| \leq |r_1|\cdot |r_2|$
+    \item Se $X_1\cap X_2$ è superchiave per $r_2$: $0 \leq |r_1| \Join |r_2| \leq |r_1|$
+    \item Se $X_1\cap X_2$ è superchiave per $r_2$ ed esiste un vincolo di integrità referenziale tra $X_1\cap X_2$ o una parte di $r_1$ e $r_2$: $|r_1|
+        \Join |r_2| = |r_1|$
+\end{itemize}
+
+% TODO Non ha finito di spiegare gli operatori, suppongo.

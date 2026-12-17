@@ -19,3 +19,7 @@
 \contentsline {section}{\numberline {2.3}Traduzione nel modello logico}{19}{}%
 \contentsline {section}{\numberline {2.4}Sistemi basati sui documenti}{19}{}%
 \contentsline {chapter}{\numberline {3}Algebra relazionale}{21}{}%
+\contentsline {section}{\numberline {3.1}Operatori}{21}{}%
+\contentsline {paragraph}{Operatori insiemistici:}{21}{}%
+\contentsline {paragraph}{Operatori specifici:}{21}{}%
+\contentsline {paragraph}{Operatori di giunzione:}{23}{}%

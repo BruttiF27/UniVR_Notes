@@ -330,91 +330,88 @@ finito di passi. Ci sono in particolare delle \textbf{proprietà di decisione} p
 %
 
 \section{Automi a pila}
+Gli \textbf{automi a pila} sono una macchina astratta per il riconoscimento dei linguaggi liberi da contesto; si tratta di un arricchimento degli automi
+già visti con una struttura dati: la \textbf{pila} (stack), che naturalmente porta le sue tre istruzioni: \begin{itemize}
+    \item \textbf{push(x)}: Sposta una stringa $x$ in testa alla pila.
+    \item \textbf{pop(x)}: Preleva una stringa $x$ dalla testa della pila.
+    \item \textbf{empty()}: Verifica se la pila è vuota o meno riportando un booleano.
+\end{itemize}
 
+\noindent Dunque da un punto di vista architetturale si tratta di una macchina costituita da un \textbf{controllo}, che è un automa a stati finiti, un
+\textbf{nastro} di input di sola lettura, e la \textbf{pila}.\par
+Chiariamo la necessità di tali automi con un esempio concreto; grazie al Pumping lemma abbiamo per i linguaggi regolari abbiamo visto che
+$\{a^nb^n : n \geq 0\}$ è un linguaggio non regolare. L'impossibilità di riconoscerlo da parte di un automa è legata a come questo non ha modo di
+memorizzare una quantità arbitrariamente grande di simboli e ricordarne il numero; la pila aggiunta al nastro risolve il problema fornendo tale
+possibilità di memorizzazione. In particolare, possono ora accadere i seguenti scenari: \begin{itemize}
+    \item Leggere dal nastro e dalla pila (eseguendo pop(x)) contemporaneamente: \begin{itemize}
+        \item Avanzare la testina a destra del nastro
+        \item Cambiare stato nel controllo
+        \item Inserire una stringa di qualunque tipo sulla pila con push(x)
+    \end{itemize}
+    \item Leggere solo dalla pila (eseguendo pop(x)): \begin{itemize}
+        \item Cambiare stato nel controllo
+        \item Inserire una stringa di qualunque tipo sulla pila con push(x)
+    \end{itemize}
+\end{itemize}
 
-\begin{comment}
---- Automi a pila
-Permettono di identificare distinzioni all'interno dei CF che non si noterebbero con le sole grammatiche. Prendiamo un linguaggio CF {a^nb^n | n\in N}
-non regolare.
-Un DFA non esiste in quanto non regolare. Le produzioni sono:
-	- S \to \epsilon | aSb
-	
-Si aggiunge al nastro dell'automa una stack, che consente di avere una memoria e si aggiungono le operazioni di push (aggiungi un simbolo in cima) e
-pop (rimuovi un simbolo dalla
-cima).
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Images/Stack_automaton.png}
+    \caption{Automa a pila}
+\end{figure}
 
-% TODO Vedi disegnino del nastro
+\noindent Questi automi permettono di identificare anche delle distinzioni nei linguaggi liberi da contesto che non potrebbero essere notate dalle sole
+grammatiche. Formalmente, definiamo un \textbf{automa a pila non deterministico} (APND) come la seguente settupla: \[
+    N = \left<Q, \Sigma, R, \delta, q_0, z_0, F\right>
+\]
 
---- APND N = <Q, \Sigma, R, \delta, q_0, z_0, F>
-	- Q insieme finito di stati
-	- \Sigma alfabeto finito non vuoto che è il nastro di input
-	- R alfabeto finito dei simboli usati nella pila
-	- q_0\in Q stato iniziale
-	- z_0\in R simbolo iniziale della pila
-	- F\subseteq Q stati finali
-	- \delta : Q\times (\Sigma \cup {\epsilon}) \times R \implies \mathcal{P}(Q\times R)
-		- <q, s, z> \to
-			- <q_1, \gamma_1>, con \gamma\in R^*
-			- <q_2, \gamma_2>
-			
-Gli automi a pila si descrivono con una descrizione istantanea, che è la rappresentazione dello stato e della stack in una certa istanza: <q, aw, z\alpha>
-Quindi, stato, simbolo in lettura a, simboli che restano da leggere w, z simbolo in testa alla stack e \alpha simboli sulla pila
+\noindent Dove: \begin{itemize}
+    \item $Q$: Insieme finito degli stati.
+    \item $\Sigma$: Alfabeto finito non vuoto corrispondente al nastro di input.
+    \item $R$: Alfabeto finito corrispondente ai simboli usati nella pila.
+    \item $q_0\in Q$: Stato iniziale.
+    \item $z_0\in R$: Simbolo iniziale sulla pila.
+    \item $F\subseteq Q$: Insieme degli stati finali.
+    \item $\delta : Q\times (\Sigma \cup {\epsilon}) \times R \to \mathcal{P}_f(Q\times R^*)$: Funzione di transizione.
+\end{itemize}
 
-Questa descrizione transita col cambio di stato. Diventa <q', w, \gamma'\alpha>, con \gamma' la sequenza di simboli aggiunti in testa alla stack.
+\noindent L'evoluzione degli APND è determinata dall'evoluzione delle relative \textbf{descrizioni istantanee}, intuitivamente uno "screenshot" dello
+stato della macchina in un certo istante definito con una tripla: $(q, x, \gamma)$, dove $q\in Q$ è lo stato corrente, $x\in \Sigma^*$ la stringa ancora
+da leggere sul nastro e $\gamma\in R^*$ la sequenza di simboli nella pila. Inoltre, se $(p, \gamma)\in \delta(q, a, z)$, allora è definito un passo di
+derivazione dell'APND: \[
+    (q, aw, \gamma\alpha) \to_{N} (p, w, \gamma'\alpha)
+\]
 
-Ci sono due modi per accettare un linguaggio; dato M APND definiamo L_p(M) = {x\in \Sigma^* | <q_0, x, z_0> \to^* <q, \epsilon, \epsilon>, q\in Q} il linguaggio riconosciuto
-per pila vuota. Questi linguaggi svuotano quindi la stack al completamento della lettura.
-
-Alternativamente ci sono gli L_F(M) = {x\in \Sigma^* | <q_0, x, z_0> \to^* <q, \epsilon, \alpha>}, con q\in F e \alpha\in R^*. Questi sono i linguaggi delle stringhe per stato finale.
-
-Quindi ci sono più opzioni, quale scegliere dipende dal caso.
-
---- Qui ha mostrato un esempio dalle slide, esempio (deterministico e non deterministico)
-
---- Corrispondenza tra grammatiche CF e APND (automi a pila non deterministici)
-Passa attraverso la forma normale di Greibach. In essa, ogni produzione è del tipo A \to a\alpha con a simbolo terminale (a\in T) e \alpha simbolo non terminale (\alpha\in V^*)
-La sequenza di simboli non terminali corrispondono all'alfabeto della stack.
-
-Inoltre, ogni linguaggio CF può esse3re riconosciuto da un APND con un solo stato. In tal modo se lo stato è unico, non è una variabile.
-
-% TODO Vedere il relativo esempio nelle slide (sia M l'APND con 1 solo stato q definito dalla seguente relazione di transizione:)
-
-I CF, come già visto, sono riconosciuti da APND. Esistono a questo punto grammatiche per i linguaggi regolari che li caratterizzano?
-Sì, sono le grammatiche regolari, la cui caratteristica è avere la stessa struttura delle produzioni per le CF, ma esiste un vincolo forte sulle produzioni a destra. Si dicono
-per questa ragione lineari destre.
-
-Ovvero che A \to wB, con w\in T^* oppure A \to w. Ogni non terminale può generare solo terminali.
-
-Se li proviamo a mettere in forma normale di Greibach, otteniamo:
-	- A\to aB, con a\in T e B\in V
-	- A\to a
-	
-Questo permette la corrispondenza coi linguaggi regolari. Il linguaggio generato da tale grammatica è quindi regolare. Questo risultato ricorda anche che i linguaggi regolari
-sono un sottoinsieme di quelli CF.
-\end{comment}
-
+\noindent Il linguaggio $L(M)$ riconosciuto da un APND $M$ si può definire in due modi: per \textbf{pila vuota} $L_p(M)$ o per stato finale $L_F(M)$: \[
+\begin{split}
+    L_p(M) &= \{x\in \Sigma^* | (q_0, x, z_0) \to_M^* (q, \epsilon, \epsilon), q\in Q\}\\
+    L_F(M) &= \{x\in \Sigma^* | (q_0, x, z_0) \to_M^* (q, \epsilon, \gamma), \gamma\in R^*, q\in F\}
+\end{split} \]
 
 %
 
-\section{Classificazione di Chomsky}
+\section{Grammatiche regolari e gerarchia di Chomsky}
+Le grammatiche libere da contesto sono capaci di generare anche linguaggi regolari ed è possibile classificarle in base all'espressività dei linguaggi
+generabili. Diciamo anzitutto che una grammatica CF è \textbf{lineare destra} se ogni sua produzione è della forma: \[
+    A \to wB, \text{ con } w\in T^+ \text{ oppure } A\to w, \text{ con } w\in T^+
+\]
 
+\noindent Se invece le produzioni sono in forma: \[
+    A \to Bw, \text{ con } w\in T^+ \text{ oppure } A\to w, \text{ con } w\in T^+
+\]
 
+\noindent Si dice \textbf{lineare sinistra}. Naturalmente entrambe queste grammatiche regolari comprendono anche $S\to \epsilon$, ma presentano un forte
+vincolo dove ogni simbolo non terminale può generarne solo di terminali. In particolare, per le lineari destre diciamo che esiste una grammatica $G'$
+in forma normale di Greibach equivalente a quella di partenza tale che tutte le sue produzioni abbiano la forma: \[
+    A \to aB, \text{ con } a\in T \text{ oppure } A\to a, \text{ con } a\in T
+\]
 
-\begin{comment}
---- Gerarchia di Chomsky (Ultimo argomento di teoria della prima parte)
-Gerarchia che pone una visuale insiemistica applicata alle varie grammatiche che generano linguaggi:
-	- \emptyset \subseteq regolari \subseteq context free \subseteq dipendenti dal contesto \subseteq Problemi/Linguaggi calcolabili \subseteq Problemi non calcolabili
-
-Inoltre, non ricordo se l'aveva già menzionato, ma l'esistenza degli automi a pila a stati finiti non deterministici (APND) implica l'esistenza di automi a pila a stati finiti
-deterministici (APD). Esistono, sì, ma non consentono di catturare e quindi caratterizzare ogni linguaggio CF. 
-
-Per completezza, le grammatiche dipendenti da contesto hanno un nastro capace di leggere in ogni direzione e sono capaci di riconoscere linguaggi come L = {a^nb^nc^n | n\in N}:
-	- S \to aSBc | aBc
-	- cB \to Bc
-	- bB \to bb
-	- bC \to bc
-	- cC \to cc
-	- aB \to ab
-\end{comment}
-
-% Qui sei arrivato a lez12
+\noindent Che sarà una grammatica regolare capace di generare un linguaggio regolare $L(G')$; infatti esiste un teorema nel quale si afferma che se un
+linguaggio $L$ è generato da una grammatica lineare destra, allora questo sarà regolare. Ciò mostra che esiste una corrispondenza tra grammatiche libere
+da contesto e linguaggi regolari.\par
+Detto ciò possiamo introdurre la \textbf{Gerarchia di Chomsky}, la quale pone una visuale insiemistica applicata alle varie grammatiche capaci di
+generare linguaggi. È riassunta nella seguente figura: \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/Gerarchia_Chomsky.png}
+    \caption{Gerarchia di Chomsky}
+\end{figure}

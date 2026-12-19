@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797004066.98457 "/home/F27/Desktop/UniVR/3rd Year/Fondamenti dell'Informatica/Dispensa/main.tex" "main.pdf" "main" 1797004067.60082 0
+["pdflatex"] 1797692172.43583 "/home/F27/Desktop/UniVR/3rd Year/Fondamenti dell'Informatica/Dispensa/main.tex" "main.pdf" "main" 1797692173.09948 0
   "/home/F27/Desktop/UniVR/3rd Year/Fondamenti dell'Informatica/Dispensa/main.tex" 1793539094.86073 1086 7103d635fee0fe06a261e46da1b6031d ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -159,12 +159,13 @@
   "Chapters/1.tex" 1795255601.50535 8813 41237e7b484c8fe19cc11a0b2aa50d8a ""
   "Chapters/2.tex" 1793535848.99148 14988 b4e02c88658a1a5dc2287575447001e4 ""
   "Chapters/3.tex" 1794649904.91179 14209 ef3ccc061f5724f3779475376007577f ""
-  "Chapters/4.tex" 1797004066.81155 24085 52c250e0f2f0d9d7e072d1c84421f558 ""
-  "Chapters/5.tex" 1793539094.85971 547 153c6514fca8964010d60da33825d263 ""
+  "Chapters/4.tex" 1797691477.23397 25145 5f2f36dc82f67a6a428263734e283437 ""
+  "Chapters/5.tex" 1797692171.64887 599 0847c37d3b4c3161d9e968dffe295b33 ""
   "Configs/boxes.tex" 1741537640 105 f954940cf4b37fa479aa44bd5b1341c1 ""
   "Configs/formats.tex" 1741537610 162 94ad515d4f2656e52898454c9959e092 ""
   "Configs/packages.tex" 1795258740.09951 256 292015dfb52989c2e48aa775f75ed0fc ""
   "Images/DFA_example.png" 1792845446.72205 38436 9a2a37fefaa248ecfecc09b133cadaee ""
+  "Images/Gerarchia_Chomsky.png" 1797691410.00172 18070 90ad37fdf6050fd050933ecfc1ce67c2 ""
   "Images/McNaughton-Yamada_base.png" 1794125992.57906 12607 46715585a9f524d9538c9764ecf94d29 ""
   "Images/McNaughton-Yamada_induction-1.png" 1794126914.03446 27406 5259454a9e0ccd717991e7f5971daa60 ""
   "Images/McNaughton-Yamada_induction-2.png" 1794127134.63049 21728 13569a89951027b90055081d10775289 ""
@@ -172,9 +173,10 @@
   "Images/PumpingLemmaCF_dem1.png" 1796983639.71325 21432 ce02ae1e4e8ac0ac2b066cdd5d023488 ""
   "Images/PumpingLemma_example.png" 1794645486.90705 23771 dfecd15becfefebfb72bdf06c8fbee68 ""
   "Images/PumpingLemma_subdivision.png" 1794649294.90781 40919 f5e67b6207899973b286138760234bda ""
-  "main.aux" 1797004067.54488 5610 9139d3636088627a81e1f0fd370bab35 "pdflatex"
+  "Images/Stack_automaton.png" 1797677645.21397 11999 823dd0c220ee56f95a3c54d9dd7ee949 ""
+  "main.aux" 1797692173.04577 6141 c196bd98e37be7d3c05782fdc573d967 "pdflatex"
   "main.tex" 1793539094.86073 1086 7103d635fee0fe06a261e46da1b6031d ""
-  "main.toc" 1797004067.54588 2417 868a4dcdd5d66d892bcbd18773180b81 "pdflatex"
+  "main.toc" 1797692173.04577 2621 25ecc7494abccf00c876d6b6bab2234b "pdflatex"
   (generated)
   "main.aux"
   "main.fls"

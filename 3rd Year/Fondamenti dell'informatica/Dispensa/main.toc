@@ -28,7 +28,9 @@
 \contentsline {paragraph}{Eliminazione delle produzioni unitarie:}{27}{}%
 \contentsline {section}{\numberline {4.3}Pumping Lemma e proprietà di chiusura}{28}{}%
 \contentsline {section}{\numberline {4.4}Automi a pila}{31}{}%
-\contentsline {section}{\numberline {4.5}Classificazione di Chomsky}{31}{}%
-\contentsline {chapter}{\numberline {5}Teoria della calcolabilità}{32}{}%
-\contentsline {section}{\numberline {5.1}Meet and fuck kingdom, steve}{32}{}%
-\contentsline {section}{\numberline {5.2}Meet 'n HUH!?}{32}{}%
+\contentsline {section}{\numberline {4.5}Grammatiche regolari e gerarchia di Chomsky}{33}{}%
+\contentsline {chapter}{\numberline {5}Teoria della calcolabilità}{34}{}%
+\contentsline {section}{\numberline {5.1}Funzioni calcolabili e primitive ricorsive}{34}{}%
+\contentsline {section}{\numberline {5.2}Macchina di Turing}{34}{}%
+\contentsline {section}{\numberline {5.3}Funzioni parziali ricorsive}{34}{}%
+\contentsline {section}{\numberline {5.4}Aritmetizzazione delle macchine di Turing}{34}{}%

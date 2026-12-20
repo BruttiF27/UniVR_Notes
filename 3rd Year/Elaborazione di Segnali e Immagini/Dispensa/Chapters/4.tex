@@ -82,10 +82,187 @@ forma del filtro è data da: \[
 \noindent Dove $\sigma$ controlla quanto soino estesi i pesi e $Z$ li normalizza sicché la sommatoria di ogni cella sia $1$. Più alto è $\sigma$, più
 sfocata sarà l'immagine.
 
-\paragraph{Filtro di Sobel:} Prima di introdurre il filtro è necessario parlare di \textbf{derivate delle immagini}; grazie alle quali è possibile
-sapere quanto un pixel cambia valori spostandosi dalla sua posizione attuale a un'altra e di conseguenza quanta \textbf{discontintuità} c'è. Esiste
-una formula per ogni asse: \[
+%
+
+\section{Derivate delle immagini}
+Prima di introdurre ulteriori filtri è necessario parlare di \textbf{derivate delle immagini}, usate per identificare cambi repentini nell'intensità di
+un'immagine, ovvero eventuali \textbf{discontinuità} nella funzione. Come tutte le funzioni digitali, sono definite in termini di differenze e in un
+dominio multidimensionale come questo esisterà una derivata per ogni direzione, rendendo necessario considerarle come \textbf{derivate parziali}.\par
+La \textbf{derivata prima} è a zero dove i valori locali sono costanti ed è diversa da zero quando la funzione presenta un'inclinazione oppure una
+rampa. Questi due scenari accadono rispettivamente quando il valore di intensità cambia in modo graduale oppure repentinamente. La \textbf{derivata
+seconda}, invece, misura il valore della precedente; anch'essa è ha valore zero nelle aree i cui valori hanno intensità costanti, ma ciò vale anche
+nelle zone in cui c'è una variazione costante. È diversa da zero quando questi cambi non sono omogenei oppure si ha un cambio repentino.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Images/Image_derivatives.png}
+    \caption{Derivate delle immagini}
+\end{figure}
+
+\noindent L'effetto pratico della derivata prima è la produzione di contorni più spessi nelle immagini e possono non percepire elementi di disturbo,
+mentre le seconde mostrano una risposta più forte e precisa anche per linee sottili o punti isolati. Inoltre, come è possibile notare dalla figura,
+le discontinuità nella prima sono dei picchi, mentre nella seconda prendono forma di zero-crossing.\par
+Per calcolare la derivata prima bisogna considerare la griglia dell'immagine e si fa una sua stima tramite le differenze finite discretizzate dalle
+coordinate $(r,c)$, ovvero riga e colonna, perché lavorando con valori discreti non è possibile trovare l'esatto massimo. Le formule sono: \[
     \frac{\partial I}{\partial x} \approx \frac{I(r,c+1) - I(r,c-1)}{2}\qquad \frac{\partial I}{\partial y} \approx \frac{I(r+1, c) - I(r-1, c)}{2}
 \]
 
-% Il professore deve finire di spiegare le derivate e introdurre il filtro di Sobel
+\noindent Dopodiché si misura l'eventuale discontinuità tra il pixel iniziale e l'altro considerato in ambo le direzioni. Più è alto, più discontinuità
+è presente. Detto ciò, il \textbf{filtro di Sobel}, data una direzione, si pone lo scopo di attenuare tutti i valori di orientamento non desiderato per
+esaltare quelli richiesti $G_x, G_y$ e riportarli con un'eventuale approssimazione a discreto. Se consideriamo il kernel verticale, l'iter di lavoro è
+il seguente: \begin{enumerate}
+    \item Calcola la derivata parziale verticale comparando a ogni colonna il pixel sotto con quello sopra. Ciò consente di stimare la derivata
+        verticale indipendentemente su ogni colonna:  \[
+	        D_Y(r,c) = \frac{I(r+1, c) - I(r-1, c)}{2}\qquad K_y^{\text{derivative}} = \frac{1}{2} \begin{bmatrix}
+		        -1\\
+		        0\\
+		        1
+	        \end{bmatrix}
+        \]
+    \item Smoothing della derivata orizzontalmente, dove si fa una media con i valori delle colonne adiacenti dando il doppio del peso a quella centrale:
+        \[
+            K_x^{\text{smoothing}} = \frac{1}{4}[1\quad 2\quad 1]\qquad G_y(r,c) \approx \frac{D_y(r,c-1) + 2D_y(r,c) + D_y(r,c+1)}{4}
+        \]
+    \item Combinazione dei due kernel facendone il prodotto esterno e ottenendo l'effettivo \textbf{kernel di Sobel normalizzato} per la direzione
+            verticale. Possibile solo grazie alla loro linearità: \[
+            K_{\text{Sobel},y} = K_y^{\text{derivative}} \otimes K_x^{\text{smoothing}} = \frac{1}{8} \begin{bmatrix}
+		        -1 & -2 & -1\\
+		        0 & 0 & 0\\
+		        1 & 2 & 1
+	        \end{bmatrix}
+        \]
+\end{enumerate}
+
+\noindent Applicando questo filtro a un'immagine sarà possibile ottenere le componenti orizzontali e verticali con le seguenti relazioni: \[
+	G_x\approx \frac{1}{8}\begin{bmatrix}
+		-1 & 0 & 1\\
+		-2 & 0 & 2\\
+		-1 & 0 & 1
+	\end{bmatrix} * I\qquad G_y \approx \frac{1}{8}\begin{bmatrix}
+		-1 & -2 & -1\\
+		0 & 0 & 0\\
+		1 & 2 & 1
+	\end{bmatrix} * I
+\]
+
+\noindent Che sono una stima robusta delle derivate dell'immagine. Con questi due valori otteniamo poi il \textbf{gradiente}, una funzione vettoriale
+n-dimensionale\footnote{In questo contesto è ristretta a sole due dimensioni.} nella forma di un vettore contenente in ogni sua cella la derivata
+parziale di ogni direzione: \[
+    G = [G_x\quad G_y]'
+\]
+
+\noindent In particolare, fornisce il gradiente dello specifico pixel preso in esame, sul quale potremo calcolare l'\textbf{intensità}, indicante
+il valore di discontinuità in punti specifici, e la \textbf{direzione}, generalmente usata per trovare bordi o forme geometriche, con le formule: \[
+    \text{magnitude} = \sqrt{G_x^2 + G_y^2}\qquad \text{direction} = atan2(G_y, G_x)
+\]
+
+\noindent Lo scopo in entrambi i casi è quello di formare un'immagine binaria che mostri solamente i dettagli di nostra importanza; dato un input si
+imposta una soglia per il gradiente, dove i valori inferiori ad essa non saranno considerati. La funzione è descritta da: \[
+    E(r,c) = \begin{cases}
+        1 \text{ se } mag(I) > th\\
+        0 \text{ altrimenti}
+    \end{cases}
+\]
+
+\noindent Data la definizione di derivata prima discreta lungo l'asse $x$ di prima, definiamo la derivata seconda: \begin{equation}
+    \begin{split}
+        D_{xx}I(r,c) &= \frac{D_xI(r,c+1) - D_xI(r,c-1)}{2}\\
+            &= \frac{1}{2} \left[ \frac{I(r,c+2) - I(r,c)}{2} - \frac{I(r,c) - I(r,c-2)}{2} \right]\\
+            &= \frac{I(r,c+2) - 2I(r,c) + I(r,c-2)}{4}
+    \end{split}
+\end{equation}
+
+\noindent Che segue una logica simile a quella dello smoothing nel filtro di Sobel, solo spaziato di due. Le derivate miste invece, definite nel
+seguente modo: \[
+	D_xI(r, c) = \frac{I(r,c+1) - I(r,c-1)}{2}\qquad D_yI(r, c) = \frac{I(r+1,c) - I(r-1,c)}{2} 
+\]
+
+\noindent Applicano la differenza centrata in ambo le direzioni: \begin{equation}
+    \begin{split}
+        D_y(D_xI)(r,c) &= \frac{D_xI(r+1,c) - D_xI(r-1,c)}{2}\\
+            &= \frac{I(r+1, c+1) - I(r+1, c-1) - I(r-1, c+1) + I(r-1, c-1)}{4}
+    \end{split}
+\end{equation}
+
+\noindent E in quanto tale vale la relazione $D_{xy}I(r,c) = D_{yx}I(r,c)$. Con questi valori ci è inoltre possibile calcolare la \textbf{matrice
+Hessiana}, contenente le derivate seconde per ogni direzione.
+
+%
+
+\section{Filtri isotropici}
+Nella pratica vi è un particolare interesse per i \textbf{filtri isotropici}, la cui risposta è indipendente dalla direzione delle discontinuità
+nell'immagine sulla quale sono applicati. Ne consegue che è invariante alla rotazione e per essere tale deve poter applicare uno smoothing uguale a
+prescindere dalla direzione. Avendo tuttavia termini misti per quanto riguarda le derivate seconde è necessario approssimarle con un \textbf{filtro
+laplaciano}, il quale approssima la somma delle derivate seconde spaziali di un'immagine: \[
+    \nabla^2I = \frac{\partial^2 I}{\partial x^2} + \frac{\partial^2 I}{\partial y^2}
+\]
+
+\noindent Nello spazio continuo il \textbf{laplaciano} è isotropico e corrisponde alla \textbf{traccia}\footnote{Somma degli elementi nella diagonale
+principale di una matrice.} dell'Hessiana, ma in quello discreto si può solo approssimare tale caratteristica. Lo definiamo come: \begin{equation}
+    \begin{split}
+        \nabla^2I(r,c) &= D_{xx}I(r,c) + D_{yy}I(r,c)\\
+		    &= \frac{I(r,c+2) + I(r,c-2) + I(r+2, c) + I(r-2, c) - 4I(r,c)}{4}
+    \end{split}
+\end{equation}
+
+\noindent Il cui kernel corrispondente, con righe e colonne centrate in $(r,c)$, è una matrice $5\times 5$: \[
+K_{\nabla^2} = \frac{1}{4} \begin{bmatrix}
+    0 & 0 & 1 & 0 & 0\\
+    0 & 0 & 0 & 0 & 0\\
+    1 & 0 & -4 & 0 & 1\\
+    0 & 0 & 0 & 0 & 0\\
+    0 & 0 & 1 & 0 & 0
+\end{bmatrix} \]
+
+\noindent Questa è tuttavia una matrice grossa, ragion per cui si tende a usare una definizione del laplaciano approssimato nel quale si fa la
+differenza nella derivata prima coi valori adiacenti a destra e sinistra al posto di avere due spaziature. Sia $\Delta x = h$, le nuove differenze sono:
+\[
+    D_x^+I(r,c) = \frac{I(r,c+1) - I(r,c)}{h}\qquad D_x^+I(r,c-1) = \frac{I(r,c) - I(r,c-1)}{h}
+\]
+
+\noindent Questa è chiamata \textbf{forward difference}; si compara un pixel con il successivo alla sua destra. Tale differenza porta alle seguenti
+due formule per le derivate seconde: \begin{itemize}
+    \item Asse $x$: $D_{xx}I(r,c) \approx \dfrac{I(r,c+1) - 2I(r,c) + I(r,c-1)}{h^2}$
+    \item Asse $y$: $D_{yy}I(r,c) \approx \dfrac{I(r+1,c) - 2I(r,c) + I(r-1,c)}{h^2}$
+\end{itemize}
+
+\noindent Dove $\Delta y = k$ per l'asse delle $y$. Il laplaciano discreto è, come detto prima, la somma di queste due stime e, nel caso in cui la
+spaziatura in pixel verticale e orizzontale sia $h=k=1$, vale: \[
+    \nabla^2I(r,c) \approx \frac{I(r,c+1) + I(r,c-1) + I(r+1,c) + I(r-1,c) - 4I(r,c)}{h^2}
+\]
+
+\noindent Il cui kernel corrispondente è: \[ K_{\nabla^2} = \begin{bmatrix}
+    0 & 1 & 0\\
+    1 & -4 & 1\\
+    0 & 1 & 0
+\end{bmatrix} \]
+
+\noindent Da questa forma è intuibile come possa presentare risultati isotropici solo per rotazioni a incrementi di $90^\circ$. È possibile incorporare
+nella definizione del laplaciano discreto altri due termini per poter contemplare anche le diagonali, producendo infine risultati isotropici a
+incrementi di $45^\circ$ con il kernel: \[ K_{\nabla^2} = \begin{bmatrix}
+    1 & 1 & 1\\
+    1 & -8 & 1\\
+    1 & 1 & 1
+\end{bmatrix} \]
+
+\noindent Il filtro laplaciano può essere usato per il calcolo dei bordi grazie al valore della sua intensità, piuttosto che quello del gradiente.
+Segue l'iter di lavoro: \begin{enumerate}
+    \item Data la risposta laplaciana $L = I*K_{\text{Laplace}}$, si stabilisce una soglia \[
+            \tau = \alpha max_{r,c}|L(r,c)|
+        \]
+        \noindent Dove $\alpha$ è il rateo della soglia, per esempio $0,05$.
+    \item Si inizializza la mappa dei contorni $E$ impostando ogni valore a zero.
+    \item Per ogni pixel, compara la sua risposta laplaciana con i pixel adiacenti orizzontalmente, verticalmente e diagonalmente. Per una coppia con
+        risposte $a$ e $b$, segna un zero crossing se: \[
+		    ab < 0 (\text{c'è cambio di segno e c'è stato zero-crossing}) \text{ e } |a-b|\geq \tau
+	    \]
+        \noindent Se una risposta è esattamente zero, tratta la coppia come crossing se vale la condizione di contrasto.
+    \item Segna l'endpoint la cui risposta è più vicina allo zero in $E$ e riportala come la mappa dei bordi trovati.
+\end{enumerate}
+
+\noindent Le derivate seconde nel laplaciano vengono usate anche per fare \textbf{rinforzo} delle immagini, dove si enfatizzano alcuni dettagli e si
+rende l'immagine più nitida. Enfatizziamo quindi il laplaciano con una costante $\alpha$ e si somma all'immagine tale valore: \[
+	L(r,c) = \alpha L_0(r,c) \implies I_{en}(r,c) = I(r,c) + L(r,c)
+\]
+
+\noindent Questa correzione aumenta il contrasto dell'immagine, che illumina picchi di intensità locali e scurisce quelli negativi. Più si aumenta
+$\alpha$, più è probabile che si rafforzino anche i rumori, quindi pure l'aliasing.

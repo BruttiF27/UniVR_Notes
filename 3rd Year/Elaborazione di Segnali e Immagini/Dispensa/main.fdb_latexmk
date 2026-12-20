@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797090018.48195 "/home/F27/Desktop/UniVR/3rd Year/Elaborazione di segnali e immagini/Dispensa/main.tex" "main.pdf" "main" 1797090019.42182 0
+["pdflatex"] 1797779879.90206 "/home/F27/Desktop/UniVR/3rd Year/Elaborazione di segnali e immagini/Dispensa/main.tex" "main.pdf" "main" 1797779881.05658 0
   "/home/F27/Desktop/UniVR/3rd Year/Elaborazione di segnali e immagini/Dispensa/main.tex" 1797068821.54174 1158 1cf1c7f2878f691cc71b8b0b5fd155bb ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -98,7 +98,7 @@
   "Chapters/1.tex" 1793098307.20864 14185 11fe9e9131c38ccbee4cb060ef647d45 ""
   "Chapters/2.tex" 1794327100.78398 32881 9f21777a0018223dd485bc07608a30d7 ""
   "Chapters/3.tex" 1796488962.0393 23221 d1bcadb9ce0cb13ffe5414ec21fd65ab ""
-  "Chapters/4.tex" 1797090018.21319 6063 861905c3a510efd01b5b26b457994e46 ""
+  "Chapters/4.tex" 1797779879.63391 16624 507b2a51a1de3afd89c6bfcc73e61fd4 ""
   "Chapters/5.tex" 1792228659.9927 0 d41d8cd98f00b204e9800998ecf8427e ""
   "Chapters/6.tex" 1792228659.9927 0 d41d8cd98f00b204e9800998ecf8427e ""
   "Chapters/7.tex" 1795511658.52333 131 c06542198f08bfbdfd3f7843400a7b2a ""
@@ -106,10 +106,11 @@
   "Configs/formats.tex" 1760625942 169 92cdab9857b81aeb67c3412b8db54e46 ""
   "Configs/packages.tex" 1760624174 1028 ba2fc4b35c2aa8acba53a0f57c2a9784 ""
   "Images/Camera_planes.png" 1795598139.81089 20733 bfc529aac11374dfa7e5a57f3a193eae ""
+  "Images/Image_derivatives.png" 1797762047.16096 176720 22357b22716837ee0ea6deb746f88ac7 ""
   "Images/Triangulation.png" 1796487501.14673 28946 2963bcfb0df9f4e6d74e2150e1c9cd7a ""
-  "main.aux" 1797090019.32916 5476 3da2be79d5ece432419c9e69357b20f4 "pdflatex"
+  "main.aux" 1797779880.92491 5735 7e8fab9a6f9d2826efcc949f384dcc79 "pdflatex"
   "main.tex" 1797068821.54174 1158 1cf1c7f2878f691cc71b8b0b5fd155bb ""
-  "main.toc" 1797090019.33016 2822 f4a36cebe65be4f7f83350241abd305d "pdflatex"
+  "main.toc" 1797779880.92691 2911 148cd726def3d10a10c20367d69da841 "pdflatex"
   (generated)
   "main.aux"
   "main.fls"

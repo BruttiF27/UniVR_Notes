@@ -1,0 +1,142 @@
+Lez16 Elaborazione di segnali e immagini - 14-12-26
+
+--- Derivate dell'immagine
+Usate per identificare cambi repentini nell'intensità di un'immagine (discontinuità), sono definiti, come tutte le funzioni digitali, in termini di differenze. Sono usate spesso per ricavare i contorni di oggetti in un'immagine.
+In un dominio multidimensionale esiste una derivata per ogni direzioni, dunque si calcolano le derivate parziali (yay).
+
+La derivata prima è a zero dove i valori locali sono costanti, ma è diversa da zero quando la funzione ha un'inclinazione (accade quando il valore di intensità cambia gradualmente) oppure una rampa (accade quando il valore di intensità cambia repentinamente).\par
+La derivata seconda misura il valore della derivata prima. Anch'essa è a zero nelle aree con valori di intensità costanti, ma anche nelle aree in cui c'è una variazione costante della funzione. E' diversa da zero quando questi cambi non sono omogenei oppure si ha un cambio repentino.
+
+Nella pratica, le derivate prime producono contorni più spessi nell'immagine, mentre le seconde hanno una risposta più forte a dettagli più fini, come linee sottili o punti isolati, risultando quindi più precise.
+Le discontinuità nella derivata prima sono picchi, mentre quelle nella seconda sono degli zero-crossing.\par
+Bisogna capire quale usare in base al contesto, perché supponendo di avere unu'immagine reale e si ricercano le discontinuità con la derivata seconda, si riconosceranno sicuramente dettagli più fini dell'input, ma si potrebbe tranquillamente alimentare il rumore, che la derivata prima non riuscirebbe a considerare.
+
+- Calcolo delle derivate delle immagini digitali
+Si va a stimare la derivata prima come differenze finite discretizzate da (r,c) (row, column, indicano la locazione nella griglia di campionamento), perché avendo valori discreti non è possibile trovare l'esatto massimo: \[
+	% Formule di ottenimento derivate orizzontale e verticale, già prese
+\]
+
+\noindent E poi si misura l'eventuale discontinuità tra i due valori nelle direzioni orizzontale e verticale. Misurando quanto è intenso il valore della derivata si ottengono, appunto, le discontinuità.
+
+--- Filtro di Sobel
+Esalta le discontinuità nella direzione desiderata, ma attenua anche quelle nella direzioni non considerate, diventando più resistente al rumore. L'output è la derivata di direzione scelta approssimata.
+
+Per il verticale, computa la derivata verticale e a ogni colonna compara il pixel sotto con quello sopra: \[
+	D_Y(r,c) = \frac{I(r+1, c) - I(r-1, c)}{2}
+\]
+
+\noindent Il kernel 1D corrispondente è: \[
+	K_y^{derivative} = \frac{1}{2} \begin{bmatrix}
+		-1\\
+		0\\
+		1
+	\end{bmatrix}
+\]
+
+\noindent Poi per lo smoothing si media il valore di derivata prima con le colonne adiacenti, dando la colonna centrale il doppio del peso: \[
+	K_x^{smoothing} = \frac{1}{4}[1 2 1]
+\]
+
+\[
+	G_y(r,c) \approx \frac{}{} % riprendi formula
+\]
+
+\noindent Sicccome ci sono due passaggi e i filtri sono lineari possiamo creare un filtro che li fonde. Prendo un kernel e ne fo il prodotto esterno: \[
+	K_{Sobel, y} = K_y^{derivative} \otimes K_{x}^{smoothing} = \frac{1}{8} \begin{bmatrix}
+		-1 & -2 & -1\\
+		0 & 0 & 0\\
+		1 & 2 & 1
+	\end{bmatrix}
+\]
+
+\noindent Questo kernel finale è il filtro di Sobel verticale normalizzato. Applicandolo all'immagine possiamo ottenere le componenti orizzontali e verticali  in modo più robusto con le relazioni: \[
+	G_x\approx \frac{1}{8}\begin{bmatrix}
+		-1 & 0 & 1\\
+		-2 & 0 & 2\\
+		-1 & 0 & 1
+	\end{bmatrix} * I\qquad G_y \approx \frac{1}{8}\begin{bmatrix}
+		-1 & -2 & -1\\
+		0 & 0 & 0\\
+		1 & 2 & 1
+	\end{bmatrix} * I
+\]
+
+\noindent Otteniamo quindi le immagini che codificano le derivate. Avendo questi due valori otteniamo il gradiente: una funzione scalare n-dimensionale (in questo caso bidimensionale) che è un vettore contenente in ogni cella la derivata parziale di ogni direzione \[
+	G = [G_x, G_y]'
+\]
+
+\noindent Nello specifico, fornisce il gradiente del pixel che stiamo considerando. Su di esso possiamo calcolare l'intensità (magnitude) del gradiente o anche la direzione: \[
+	mag = \sqrt{G_x^2 + G_y^2}\qquad direction = atan2(G_y, G_x)
+\]
+
+\noindent L'intensità dice quanta discontinuità si ha in punti specifici, la direzione è tendenzialmente usata per trovare i contorni o forme geometriche. In particolare si va a dare una soglia per il gradiente, i valori sotto il quale non saranno considerati. Lo scopo è formare un'immagine binaria per cui valga: \[
+	E(r,c) = 1 quando mag(I) > th, altrimenti E(r,c) = 0
+\]
+
+\noindent In questo modo abbiamo un algoritmo affidabile per trovare i contorni.
+
+- Derivata seconda
+Data la definizione di derivata prima lungo x di prima, definiamo la seconda come: \[
+	D_{xx}I(r,c) = \frac{D_xI(r,c è 1) - D_xI(r,c-1)}{2}
+\]
+
+\noindent La cui formula completa diventa: \[
+	% TODO Prendi formula della derivata seconda grossa
+\]
+
+\noindent Le derivate miste invece applicano la differenza centrata in ambo le direzioni: \[
+	D_xI(r, c) = \frac{I(r,c+1) - I(r,c-1)}{2}\qquad D_yI(r, c) = \frac{I(r+1,c) - I(r-1,c)}{2} 
+\]
+
+\noindent Con questi possiamo calcolare la matrice hessiana, quella che contiene le derivate seconde per ogni direzione.
+
+% TODO Riprendi formula D_y()D_xI)(r,c)
+
+\noindent Tendenzialmente in molti contesti si usano filtri isotropici, la cui risposta è indipendente dalla direzione delle discontinuità nell'immagine sulla quale èapplicato il filtro. Si dice quindi invariante alla rotazione. Deve quindi smussare a prescindere dalla direzione.
+Avendo termini misti per quanto riguarda le derivate seconde è necessario approssimare le derivate seconde con il filtro laplaciano, che approssima la laplaciana 2D facendola diventare approssimativamente isotropica: \[
+	\nabla^2 = \frac{\partial^2 I}{\partial x^2} + \frac{\partial^2 I}{\partial y^2}
+\]
+
+(traccia di una matrice: somma degli elementi della diagonale). Il laplaciano diventa la traccia della matrice hessiana. Posso ridurre l'impatto della derivata seconda in un valore solo, che è anche (approssimativamente) isotropico.
+
+- Filtro laplaciano
+Il lapaciana discreta è definita come: \[
+	\nabla^2I(r,c) = D_{xx}I(r,c) + D_{yy}I(r,c) =
+		= \frac{I(r,c+2) + I(r,c-1) + I(r+2, c) + I(r-2, c) - 4I(r,c)}{4}
+\]
+
+\noindent Il kernel corrispondente è una matrice 5x5: \[
+	% todo Riprendi la matrice K del filtro laplaciano
+\]
+
+\noindent E' una matrice grossa, quindi di norma si trova più spesso una definizione del kernel laplaciano derivato facendo la differenza nella derivata prima con i valori adiacenti a destra e sinistra (per asse x) al posto di due spaziature.
+
+% TODO Riprendi le formule di derivata prima e seconda che fanno forward e backward difference che fanno arrivare fino al kernel 3x3, presente nella slide 45.
+
+In base all'orientazione dell'immagine però il filtro laplaciano può produrre risultati non isotropici. Funziona solo per rotazioni a incrementi di 90°.
+Le direzioni diagonali possono essere incorporate nella definizione del laplaciano digitale aggiungendo altri due termini nell'equazione del laplaciano discreta.
+Siccome ogni termine diagonale contiene anche il termine -2I(r,c), il totale sottratto dai termini della differenza diventa -8I(r,c), facendo risultare un kernel: \[
+	% TODO Riprendi kernel a slide 47
+\]
+
+\noindent Che fornisce risultati isotropici per incrementi di 45°. Alle volte il laplaciano è annotato come negativo. Basta cambiare i segni dei valori nella matrice. No probs.
+
+Il filtro laplaciano può essere usato per calcolare i contorni non come intensità del gradiente, ma come intensità del laplaciano:
+	1. Data la risposta laplaciana: L = I*K_{Laplace}
+	2. Stabilisco una soglia: \tau = \alpha max_{r,c}|L(r,c)|
+		Dove \alpha è il rateo della soglia, per esempio 0,05
+	3. Inizializza la mappa dei contorni E con tutti i valori a zero.
+	4. Per ogni pixel, compara la sua risposta laplaciana con i pixel adiacenti orizzontalmente, verticalmente e diagonalmente. Per una coppia con risposte a e b, segna un zero crossing se: \[
+		ab < 0 (c'è cambio di segno e c'è stato zero-crossing) e |a-b|\geq \tau
+	\]
+	\noindent Se una risposta è esattamente zero, tratta la coppia come crossing se vale la condizione di contrasto.
+	5. Segna l'endpoint la cui risposta è più vicina allo zero in E.
+	6. Riporta E come la mappa degli edge trovati.
+	
+Tendenzialmente la derivata seconda per calcolare i contorni è troppo sensibile. E' un'opzione, ma tende a essere overkill. Generalmente è usata per fare rinforzo dell'immagine per enfatizzarne i dettagli.
+
+Enfatizziamo il laplaciano con una costante \alpha e si somma all'immagine tale valore: \[
+	L(r,c) = \alpha L_0(r,c) \implies I_{en}(r,c) = I(r,c) + L(r,c)
+\]
+
+\noindent Questa correzione aumenta il contrasto dell'immagine, che illumina picchi di intensità locali e scurisce quelli negativi. Aumenta la nitidezza dell'immagine. Più aumenti 1alpha più è probabile che si rafforzino anche i rumori, quindi pure l'aliasing. Ocio che c'è un trade-off.

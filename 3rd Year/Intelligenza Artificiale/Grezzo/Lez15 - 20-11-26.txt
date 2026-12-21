@@ -1,1 +1,7 @@
 Lez15 Intelligenza artificiale - 20-11-26
+
+--- Rappresentazione dell'incertezza pt.2
+
+- Indipendenza condizionale
+
+- Inferenza per enumerazione

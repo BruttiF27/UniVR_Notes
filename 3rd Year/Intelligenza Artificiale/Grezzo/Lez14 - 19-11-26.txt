@@ -1,1 +1,29 @@
 Lez14 Intelligenza artificiale - 19-11-26
+
+--- Rappresentazione dell'incertezza
+Gli agenti possono trovarsi ad affrontare situazioni di \textbf{incertezza}, che possono essere causate da un'osservabilità parziale o un non determinismo. Nel capitolo precedente abbiamo visto che gli agenti logici sono capaci di gestirle tenendo traccia di uno \textbf{stato-credenza}, rappresentante l'insieme di tutti gli stati in cui potrebbe trovarsi, e generando un piano condizionale per la gestione di ogni eventualità nell'ambiente.\par
+Questo è un approccio efficace per problemi piccoli, ma più questi si ingrandiscono, tanto più grande risulterà lo stato credenza; supponiamo infatti di avere un agente logico il cui scopo è diagnosticare la causa di un mal di denti. Una semplice clausola come la seguente: \[
+    \text{malDiDenti} \implies \text{carie}
+\]
+
+\noindent Sarebbe riduttiva perché non sempre il mal di denti è dovuto a una carie, rendendola sbagliata. Allora sarebbe necessario continuare ad aggiungere altre condizioni: \[
+    \text{malDiDenti} \implies \text{carie} \lor \text{Gengivite} \lor ...
+\]
+
+\noindent È chiaro che risulti una regola enorme. Il problema è che anche invertendo l'implicazione non cambierebbe nulla, perché non necessariamente è solo la carie a creare un mal di denti. Formalizzando, gli agenti logici falliscono in ambienti come questo per tre motivi: \textbf{pigrizia}, perché elencare tutte le condizioni richiede troppo lavoro e le regole risulterebbero inapplicabili, \textbf{ignoranza teorica}, perché l'ambito medico non ha una teoria completa e \textbf{ignoranza pratica}, perché anche se conoscessimo ogni regola, è impossibile avere certezza assoluta su cosa fare, perché ogni paziente è un caso specifico.\par
+Ne consegue che, nel migliore degli scenari, gli agenti riescano a fornire solo un \textbf{grado di credenza} il cui valore è compreso tra 0 e 1. Questo è calcolato con più fattori, che possono derivare da dati statistici, una regola generale o una consultazione di più fonti; in ogni caso, gli agenti che applicano tale iter di lavoro sono detti \textbf{agenti probabilistici}.\par
+Non è sempre possibile avere un piano che dia la garanzia di raggiungere l'obiettivo, quindi servirà anche un modo per confrontare l'efficacia dei vari piani; questo è il problema della \textbf{qualificazione} e noi faremo in modo che la decisione razionale dipenda da due fattori: l'importanza degli obiettivi e la probabilità del loro raggiungimento.
+
+- Decisioni razionali
+Per compiere delle scelte, un agente deve avere delle \textbf{preferenze} sui possibili \textbf{esiti} dei vari piani, descrizioni complete di uno stato che specificano fattori come arrivare in tempo per un volo. La rappresentazione e l'utilizzo delle preferenze invece si basa sulla \textbf{teoria dell'utilità}, nella quale si afferma che ogni stato presenta un grado di utilità per l'agente, il quale selezionerà sempre quello dal valore più alto.\par
+L'utilità è relativa agli agenti e la sua funzione può tenere conto di un qualunque insieme di preferenze sia fornito, ma saranno sempre combinate con le probabilità, andando a formare la \textbf{teoria delle decisioni}: \begin{center}
+    Teoria delle decisioni = Teoria della probabilità + Teoria dell'utilità
+\end{center}
+
+\noindent La cui idea fondamentale è che un agente razionale sceglierà sempre l'azione che porta alla più alta utilità attesa, calcolata sulla media di tutti i possibili esiti dell'azione, ovvero la \textbf{massima utilità attesa} (MEU).
+
+- Concetti di base
+
+- Probabilità condizionata
+
+% Arrivato a slide 18/46

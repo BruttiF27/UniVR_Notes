@@ -1,5 +1,9 @@
 Lez16 Intelligenza artificiale - 26-11-26
 
+--- Processi decisionali di Markov (MPDs)
+
+% TODO Prendi argomenti dalle prime slide
+
 --- Sequential decision making (a partire dalla slide 6, A simple approach)
 Possiamo modellare l'incertezza e scegliere le azioni in base al valore della expected utility, dove naturalmente si prende lo step che dà il valore massimo.
 

@@ -1,11 +1,20 @@
 Lez13 Intelligenza artificiale - 13-11-26
 
 --- Forward e backward chaining
-\noindent Esistono inoltre gli algoritmi di \textbf{forward} e \textbf{backward chaining}, di complessità temporale lineare e la cui KB è data da una congiunzione di \textbf{clausole di Horn}: simboli proposizionali o congiunzioni di simboli che ne implicano un altro, come per esempio: \[
-    C\land (B\implies A) \land (C\land D \implies B)
+\noindent Esistono inoltre gli algoritmi di \textbf{forward} e \textbf{backward chaining}, di complessità temporale lineare e la cui KB è data da una congiunzione di \textbf{clausole di Horn}: simboli proposizionali o congiunzioni di simboli che ne implicano un altro, come: \[
+    C\qquad B\implies A\qquad C\land D \implies B
 \]
 
-\noindent L'algoritmo di \textbf{forward chaining} si pone l'idea di applicare una qualunque regola le cui premesse sono soddisfatte nella KB e aggiungervi la conclusione fin quando non è trovato l'elemento (query) di nostro interesse, $q$: \begin{algorithm}[h]
+\noindent L'algoritmo di \textbf{forward chaining} è guidato dai dati ed è usato per elaborazioni automatiche. Itera su ogni implicazione le cui premesse sono soddisfatte nella knowledge base, quindi vere, aggiungendo la conclusione a una lista di fatti conosciuti fino a quando non è inferito un elemento $q$ di nostro interesse. Per l'implementazione si richiedono alcune variabili locali: \begin{itemize}
+    \item \textbf{count}: Tabella di interi nella quale l'i-esimo numero dice quanti simboli sono presenti nella premessa dell'i-esima clausola. Riprendendo le clausole dell'esempio di prima, con $i=2$ staremmo considerando: \[
+        C\land D \implies B \text{ dunque: } count_2 = 2
+    \]
+    \noindent Perché i simboli nella premessa $C, D$ sono due.
+    \item \textbf{inferred}: Tabella che crea corrispondenze tra ogni simbolo e un booleano. È inizializzata con tutti i valori a falso e ci consente di capire quali simboli sono stati derivati dalla KB, risultando veri.
+    \item \textbf{agenda}: Lista di simboli che possiamo provare essere veri e sono ancora da derivare. Inizialmente conterrà solo quelli che conosciamo essere veri, come per esempio un $A$ atomico nelle clausole. In altre istanze di lavoro, se un simbolo da derivare si trova qui, significa che l'algoritmo è pronto per provare che è vero.
+\end{itemize}
+
+\begin{algorithm}[h]
     \caption{PL-FC-Entails(KB, q) \textbf{returns} true or false}
     \begin{algorithmic}[i]
         \While{agenda is not empty}
@@ -26,4 +35,5 @@ Lez13 Intelligenza artificiale - 13-11-26
     \end{algorithmic}
 \end{algorithm}
 
-\noindent Dove le variabili locali sono \textit{count}, una tabella i cui indici sono dati dalla clausola, inizialmente rappresentante il numero di premesse, \textit{inferred}, un'altra tabella i cui indici sono dati dai simboli, dove ogni entry è inizialmente impostata su falso, e \textit{agenda}, una lista di simboli, inizialmente quelli conosciuti nella KB.
+\noindent In soldoni, l'algoritmo usa un approccio bottom-up: deriva ogni proposizione atomica dalla propria knowledge base fino al raggiungimento di un punto fisso dal quale non è più possibile derivare altri simboli. In questo stato finale si crea un modello della KB $m$ nel quale ogni proposizione derivata è vera.\par
+\textbf{Backwards chaining} invece è guidato dall'obiettivo posto e risulta appropriato per il problem-solving. Lavora con un approccio inverso: il top-down. A partire dalla query $q$, per provare che è vera si controlla se è già conosciuta oppure si dimostra che tutte le premesse di qualche clausola la concludono. Questo iter di lavoro consente di evitare cicli, perché vi è un controllo del raggiungimento del subgoal nella goal stack, ma anche di evitare di ripetere il lavoro, controllando che i nuovi subgoal non siano già stati raggiunti o siano stati dimostrati come falsi.

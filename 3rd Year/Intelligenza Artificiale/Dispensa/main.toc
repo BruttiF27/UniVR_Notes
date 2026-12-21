@@ -23,5 +23,9 @@
 \contentsline {section}{\numberline {3.1}Agenti basati sulla conoscenza}{25}{}%
 \contentsline {section}{\numberline {3.2}Rappresentazione della conoscenza}{27}{}%
 \contentsline {section}{\numberline {3.3}Risoluzione dei problemi}{29}{}%
-\contentsline {chapter}{\numberline {4}Conoscenza incerta}{30}{}%
-\contentsline {chapter}{\numberline {5}Apprendimento automatico}{31}{}%
+\contentsline {chapter}{\numberline {4}Conoscenza incerta}{32}{}%
+\contentsline {section}{\numberline {4.1}Rappresentazione dell'incertezza}{32}{}%
+\contentsline {section}{\numberline {4.2}Teoria della probabilità}{33}{}%
+\contentsline {section}{\numberline {4.3}Ragionamento probabilistico}{33}{}%
+\contentsline {section}{\numberline {4.4}Problemi decisionali di Markov}{33}{}%
+\contentsline {chapter}{\numberline {5}Apprendimento automatico}{34}{}%

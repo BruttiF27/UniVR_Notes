@@ -123,8 +123,8 @@ accettare una derivazione per la quale valga la riduzione ad assurdo.
 %
 
 \section{Risoluzione dei problemi}
-Gli algoritmi risolutivi per i problemi in cui è applicato un agente con una KB si basano tutti sulle regole della deduzione naturale, la cui tesi è
-naturalmente in una forma accettata dalla logica proposizionale. In pseudocodice è: \begin{algorithm}[h]
+Gli algoritmi risolutivi per i problemi in cui è applicato un agente con una KB si basano sulla regola di risoluzione, applicata a formule in forma a
+clausole (CNF). In pseudocodice è: \begin{algorithm}[h]
     \caption{PL-Resolution(KB, $\alpha$) \textbf{returns} true or false}
     \begin{algorithmic}[i]
         \State clauses $\gets$ set of clauses in CNF representation of $KB \land \neg\alpha$
@@ -144,9 +144,56 @@ naturalmente in una forma accettata dalla logica proposizionale. In pseudocodice
     \end{algorithmic}
 \end{algorithm}
 
+\noindent Due implementazioni concrete si trovano in due algoritmi di \textbf{concatenazione}, entrambi di complessità temporale lineare e la cui
+knowledge base è data da un insieme di \textbf{clausole di Horn}: simboli proposizionali o congiunzioni di simboli che ne implicano un altro, come: \[
+    C\qquad B\implies A\qquad C\land D \implies B
+\]
+\noindent L'algoritmo di \textbf{forward chaining} è guidato dai dati ed è usato per elaborazioni automatiche. Itera su ogni implicazione le cui
+premesse sono soddisfatte (vere) nella knowledge base, aggiungendo la conclusione a una lista di fatti conosciuti fino a quando non è inferito un
+elemento $q$ di nostro interesse. Per l'implementazione si richiedono alcune variabili locali: \begin{itemize}
+    \item \textbf{count}: Tabella di interi nella quale l'i-esimo numero dice quanti simboli sono presenti nella premessa dell'i-esima clausola.
+        Riprendendo le clausole dell'esempio di prima, con $i=2$ staremmo considerando: \[
+            C\land D \implies B \text{ dunque: } count_2 = 2
+        \]
+        \noindent Perché i simboli nella premessa $C, D$ sono due.
+    \item \textbf{inferred}: Tabella che crea corrispondenze tra ogni simbolo e un booleano. È inizializzata con tutti i valori a falso e ci consente di
+        capire quali simboli sono stati derivati dalla KB, risultando veri.
+    \item \textbf{agenda}: Lista di simboli che possiamo provare essere veri e sono ancora da derivare. Inizialmente conterrà solo quelli che conosciamo
+        essere veri, come per esempio un $A$ atomico nelle clausole. In altre istanze di lavoro, se un simbolo da derivare si trova qui, significa che
+        l'algoritmo è pronto per provare che è vero.
+\end{itemize}
 
+\begin{algorithm}[h]
+    \caption{PL-FC-Entails(KB, q) \textbf{returns} true or false}
+    \begin{algorithmic}[i]
+        \While{agenda is not empty}
+            \State p $\gets$ Pop(agenda)
+            \If{p = q} \textbf{return} true
+            \EndIf
+            \If{not inferred[p]}
+                \State inferred[p] $gets$ true
+                \For{each Horn Clause c in whose premise p appears}
+                    \State decrement count[c]
+                    \If{count[c] = 0}
+                        \If{Head[c] = q} \textbf{return} true
+                        \EndIf
+                        \State Push(Head[c], agenda)
+                    \EndIf
+                \EndFor
+            \EndIf
+        \EndWhile
+        \State \textbf{return} false
+    \end{algorithmic}
+\end{algorithm}
 
-
-\begin{comment}
-
-\end{comment}
+\noindent In soldoni, l'algoritmo usa un approccio bottom-up: deriva ogni proposizione atomica dalla propria knowledge base fino al raggiungimento di un
+punto fisso dal quale non è più possibile derivare altri simboli. In questo stato finale si crea un modello della KB $m$ nel quale ogni proposizione
+derivata è vera.\par
+Il secondo algoritmo, detto \textbf{Backwards chaining}, è invece guidato dall'obiettivo posto e risulta appropriato per il problem-solving. Lavora con
+un approccio inverso: il top-down, nel quale a partire dalla query $q$, controlla se è già conosciuta nella KB, altrimenti prova a dimostrare che tutte
+le premesse di qualche clausola la concludono. Inoltre, questo iter di lavoro è migliorabile applicando due modifiche: \begin{itemize}
+    \item \textbf{Elusione di cicli}: Verificare che l'obiettivo attuale non sia già presente tra quelli ancora in corso di dimostrazione nello stack
+        ricorsivo.
+    \item \textbf{Elusione lavoro ripetuto}: Aggiungere una struttura dati nella quale salvare i simboli già derivati o dimostrati come falsi per non
+        ripetere il lavoro.
+\end{itemize}

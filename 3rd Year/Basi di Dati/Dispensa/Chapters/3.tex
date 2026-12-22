@@ -1,58 +1,228 @@
 \section{Operatori}
-L'algebra relazionale è un insieme di \textbf{operatori} applicati su \textbf{relazioni}, i quali possono essere unari o binari e sono annotati
-rispettivamente come: \[
+Chiarito che le basi di dati sono utilizzate per rappresentare informazioni di interesse, segue che la specifica delle operazioni sui dati di
+\textbf{aggiornamento} e \textbf{interrogazione}, sia fondamentale. La prima si può vedere come una funzione che produce un'altra istanza della base di
+dati sullo stesso schema, mentre la seconda produce una relazione su un dato schema.\par
+Nella pratica, il linguaggio di specifica è l'\textbf{algebra relazionale}: un linguaggio \textbf{procedurale}\footnote{Le operazioni complesse sono
+specificate descrivendo il procedimento da seguire per ottenere la soluzione.} composto da un insieme di operatori definiti e applicati sulle relazioni
+che riporta ulteriori relazioni come risultati; un processo vantaggioso che consente di formulare interrogazioni complesse. Generalmente possono essere
+unari o binari e sono annotati rispettivamente come: \[
     op_{\text{params}}(r_1) \to r_2\qquad r_1op_{\text{params}}r_2\to r_3
 \]
 
-\noindent Per i quali è presente un'ulteriore classificazione: in primo luogo quella \textbf{funzionale} distingue gli operatori insiemistici, specifici
-o di giunzione tra relazioni, mentre in secondo luogo quella in base alla \textbf{derivabilità} distingue tra operatori di base e derivati. Bisogna
-inoltre considerare che le relazioni, in quanto insiemi di tuple con stessi attributi (\textbf{omogenee}), è possibile applicare loro le operazioni 
-insiemistiche solamente se appartengono a uno stesso schema.
-
-\paragraph{Operatori insiemistici:} Date due relazioni $r_1, r_2$ sullo stesso schema $X$ definiamo operatori di \textbf{base}: \begin{itemize}
-    \item \textbf{Unione}: $r_1\cup r_2 = r_3 = \{t|t \in r_1\lor t\in r_2\}$.
-    \item \textbf{Differenza}: $r_1 - r_2 = r_3 = \{t|t \in r_1 \land t\notin r_2\}$
+\paragraph{Operatori insiemistici:} Le relazioni sono insiemi di tuple \textbf{omogenee}, ovvero con gli stessi attributi; in questo contesto ha senso
+applicarvi i classici operatori dell'insiemistica. Date quindi due relazioni $r_1, r_2$ sullo stesso insieme di attributi (schema) $X$ definiamo gli
+operatori di: \begin{itemize}
+    \item \textbf{Unione}: Relazione su $X$ contenente le tuple che appartengono a $r_1$ oppure a $r_2$: \[
+            r_1\cup r_2 = r_3 = \{t|t\in r_1 \lor t\in r_2\}
+        \]
+        \noindent Con cardinalità: $max(|r_1|, |r_2|) \leq |r_1\cup r_2| \leq |r_1| + |r_2|$.
+    \item \textbf{Intersezione}: Relazione su $X$ contenente le tuple che appartengono sia a $r_1$ che $r_2$: \[
+            r_1 \cap r_2 = r_3 = \{t|t\in r_1 \land t\in r_2\}
+        \]
+        \noindent Con cardinalità: $0 \leq |r_1 \cap r_2| \leq min(|r_1|, |r_2|)$
+    \item \textbf{Differenza}: Relazione su $X$ contenente le tuple che appartengono a $r_1$ e non a $r_2$: \[
+            r_1 - r_2 = r_3 = \{t|t\in r_1 \land t\notin r_2\}
+        \]
+        \noindent Con cardinalità: $0 \leq |r_1 - r_2| \leq |r_1|$.
 \end{itemize}
 
-\noindent E gli operatori \textbf{derivati}, ottenuti utilizzando i precedenti, come per l'intersezione $r_1\cap r_2 = r_1 - (r_1 - r_2)$. 
+\begin{center}
+    \begin{minipage}[h]{0.48\linewidth}
+        \centering
+        \captionof{table}{Laureati}
+        \begin{tabular}{|c|c|c|}
+            \hline 
+            Matr. & Cognome & Età\\
+            \hline
+            7274 & Rossi & 37\\
+            7432 & Neri & 39\\
+            9824 & Verdi & 38\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.48\linewidth}
+        \centering
+        \captionof{table}{Dirigenti}
+        \begin{tabular}{|c|c|c|}
+            \hline 
+            Matr. & Cognome & Età\\
+            \hline
+            9297 & Neri & 56\\
+            7432 & Neri & 39\\
+            9824 & Verdi & 38\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{center}
 
-\paragraph{Operatori specifici:} Data una relazione $r$ sullo schema $X = \{A_1, ..., A_n\}$, definiamo operatori di \textbf{base}: \begin{itemize}
-    \item \textbf{Ridenominazione}: Cambia il nome degli attributi di una relazione. Dato un insieme di attributi $Y = \{B_1, ..., B_n\}$ con
-        cardinalità uguale a quella dello schema $X$, vale: \[
-            \rho_{A_1, ..., A_n} \to _{B_1, ..., B_n}(r_1) = r_2
+\begin{center}
+    \begin{minipage}[h]{0.3\linewidth}
+        \centering
+        \captionof{table}{Unione}
+        \begin{tabular}{|c|c|c|}
+            \hline 
+            Matr. & Cognome & Età\\
+            \hline
+            7274 & Rossi & 37\\
+            7432 & Neri & 39\\
+            9824 & Verdi & 38\\
+            9297 & Neri & 56\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.3\linewidth}
+        \centering
+        \captionof{table}{Intersezione}
+        \begin{tabular}{|c|c|c|}
+            \hline 
+            Matr. & Cognome & Età\\
+            \hline
+            7432 & Neri & 39\\
+            9824 & Verdi & 38\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.3\linewidth}
+        \centering
+        \captionof{table}{Differenza}
+        \begin{tabular}{|c|c|c|}
+            \hline 
+            Matr. & Cognome & Età\\
+            \hline
+            7274 & Rossi & 37\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{center}
+
+\paragraph{Operatori specifici:} Usare esclusivamente operatori insiemistici è limitante e non sempre consente di rappresentare i concetti nel modo
+desiderato; gli operatori specifici consentono di adeguare la forma delle relazioni e rimuovere quelle parti che non interessano nella specifica
+richiesta. Data quindi una relazione $r$ sullo schema $X = \{A_1, ..., A_n\}$, definiamo: \begin{itemize}
+    \item \textbf{Ridenominazione}: Rinomina gli attributi di una relazione. Dato un insieme di attributi $Y = \{B_1, ..., B_n\}$ con cardinalità uguale
+        a quella dello schema $X$, vale: \[
+            \rho_{A_1, ..., A_n \to B_1, ..., B_n}(r_1) = r_2
         \]
-        \noindent Le cui istanze sono rappresentate come: \[
+        \noindent Dove ogni $A_i$ sarà rinominato in $B_i$, le cui istanze sono rappresentate come: \[
             r_2 = \{t| \exists t'\in r_1 : \forall i\in [1..n] : t[B_j]=t'[A_i]\}
         \]
-    \item \textbf{Selezione}: Estrae le tuple che soddisfano una certa condizione da una relazione. Annotati con: \[
+    \item \textbf{Selezione}: Produce un sottoinsieme delle tuple su tutti gli attributi in base a una determinata condizione di selezione $F$, una
+        formula proposizionale che indica una relazione tra due attributi $A\theta B$ o tra un attributo con una costante $A\theta c$. In particolare,
+        valgono: \[
+            A\theta B \iff t[A]\theta t[B]\qquad A\theta c \iff t[A]\theta c
+        \]
+        \noindent Dunque, data una relazione $r_1$ e una formula proposizionale $F$, la selezione produce una relazione $r_2$ sugli stessi attributi di
+        $r_1$ contenente le sue tuple tali per cui $F$ è vera: \[
             \sigma_F(r_1) = r_2 = \{t|t\in r_1\land F(t)\}
         \]
-        \noindent Dove $F(t)$ è una formula proposizionale per cui la tupla $t$ rende vera $F$. Si ottiene combinando connettivi logici e condizioni
-        atomiche come $A\theta B$ o $A\theta c$, dove: \[
-            A,B\in X\qquad \theta\in \{<, =, >, \neq, \geq, \leq\}\qquad c \text{ costante} \in DOM(A)
-        \]
-        \noindent In particolare, diciamo che una formula $A\theta B$ è vera su $t$ se $t[A]\theta t[B]$, e $A\theta c$ lo è quando $t[A]\theta c$.
-    \item \textbf{Proiezione}: Riduce le tuple di una relazione in verticale, producendo un sottoinsieme con meno attributi rispetto a quelli originali.
-        Dato $Y = \{A_1, ..., A_m\}$ sottoinsieme degli attributi dello schema $X$, vale: \[
+        \noindent La cardinalità è: $0 \leq |\sigma_F(r_1)| \leq |r_1|$.
+    \item \textbf{Proiezione}: Dati una relazione $r(X)$ e un sottoinsieme $Y$ di $X$, la proiezione di $r_1$ su $Y$ è l'insieme di tuple su $Y$
+        ottenute da quelle di $r_1$ considerando esclusivamente i valori su $Y$ e si annota come: \[
             \Pi_Y(r_1) = r_2 = \{t|\exists t' \in r_1 : t'[Y] = t\}
         \]
-        \noindent $t'[Y]$ indica una tupla $t_0$ su $Y$ per cui vale: \[
+        \noindent $t'[Y]$ indica poi una tupla $t_0$ su $Y$ per cui vale: \[
             \forall A_i\in Y : t_0[A_i] = t'[A_i]
         \]
+        \noindent La cardinalità è: $min(|r_1|, 1) \leq |\Pi_Y(r_1)| \leq |r_1|$, con $|\Pi_Y(r_1)| = |r_1|$, se $Y$ è una superchiave per $r_1$.
 \end{itemize}
 
-\noindent Naturalmente ogni operatore ha una cardinalità per indicare il numero di tuple sul quale opera; in particolare, per quelli insiemistici, 
-valgono: \begin{itemize}
-    \item \textbf{Unione}: $max(|r_1|, |r_2|) \leq |r_1\cup r_2| \leq |r_1| + |r_2|$
-    \item \textbf{Differenza}: $0 \leq |r_1 - r_2| \leq |r_1|$
-    \item \textbf{Intersezione}: $0 \leq |r_1 \cap r_2| \leq min(|r_1|, |r_2|)$
-\end{itemize}
+\begin{center}
+    \begin{minipage}[h]{0.4\linewidth}
+        \centering
+        \captionof*{table}{Paternità}
+        \begin{tabular}{|c|c|}
+            \hline 
+            Padre & Figlio\\
+            \hline
+            Adamo & Caino\\
+            Adamo & Abele\\
+            Abramo & Isacco\\
+            Isacco & Giacobbe\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.4\linewidth}
+        \centering
+        \captionof*{table}{$\rho_{\text{Padre}\to \text{Genitore}}$}
+        \begin{tabular}{|c|c|}
+            \hline 
+            Padre & Figlio\\
+            \hline
+            Adamo & Caino\\
+            Adamo & Abele\\
+            Abramo & Isacco\\
+            Isacco & Giacobbe\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{center}
 
-\noindent Mentre per quelli specifici abbiamo: \begin{itemize}
-    \item \textbf{Selezione}: $0 \leq |\sigma_F(r_1)| \leq |r_1|$
-    \item \textbf{Proiezione}: $min(|r_1|, 1) \leq |\Pi_Y(r_1)| \leq |r_1|$, con $|\Pi_Y(r_1)| = |r_1|$, se $Y$ è una superchiave per $r_1$.
-\end{itemize}
+\begin{center}
+    \begin{minipage}[h]{0.4\linewidth}
+        \centering
+        \captionof*{table}{Impiegati}
+        \begin{tabular}{|c|c|}
+            \hline 
+            Padre & Figlio\\
+            \hline
+            Adamo & Caino\\
+            Adamo & Abele\\
+            Abramo & Isacco\\
+            Isacco & Giacobbe\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.4\linewidth}
+        \centering
+        \captionof*{table}{$\sigma_{\text{Età} > 30 \land \text{ Stipendio } > 4000,00}(\text{Impiegati})$}
+        \begin{tabular}{|c|c|}
+            \hline 
+            Padre & Figlio\\
+            \hline
+            Adamo & Caino\\
+            Adamo & Abele\\
+            Abramo & Isacco\\
+            Isacco & Giacobbe\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{center}
 
+\begin{center}
+    \begin{minipage}[h]{0.55\linewidth}
+        \centering
+        \captionof*{table}{Impiegati}
+        \begin{tabular}{|c|c|c|c|}
+            \hline 
+            Cognome & Nome & Reparto & Capo\\
+            \hline
+            Rossi & Mario & Vendite & Gatti\\
+            Neri & Luca & Vendite & Gatti\\
+            Verdi & Mario & Personale & Lupi\\
+            Rossi & Marco & Personale & Lupi\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \begin{minipage}[h]{0.35\linewidth}
+        \centering
+        \captionof*{table}{$\Pi_{\text{Cognome, Nome}}(\text{Impiegati})$}
+        \begin{tabular}{|c|c|}
+            \hline 
+            Cognome & Nome\\
+            \hline
+            Rossi & Mario\\
+            Neri & Luca\\
+            Verdi & Mario\\
+            Rossi & Marco\\
+            \hline
+        \end{tabular}
+    \end{minipage}
+\end{center}
+
+\paragraph{Operatori di giunzione:}
+
+
+
+\begin{comment}
 \paragraph{Operatori di giunzione:} Date due relazioni $r_1, r_2$ di schema $X_1, X_2$ rispettivamente, gli operatori di giunzione (\textbf{JOIN})
 generano tuple $t$ nella relazione risultante a partire dalle coppie $(t_1, t_2)\in r_1\times r_2$ che soddisfano una determinata condizione, detta
 \textbf{predicato di join}.\par
@@ -83,4 +253,5 @@ le seguenti cardinalità: \begin{itemize}
         \Join |r_2| = |r_1|$
 \end{itemize}
 
-% TODO Non ha finito di spiegare gli operatori, suppongo.
+% TODO Le slide non mi soddisfano, mi serve più tempo per usare il libro di testo
+\end{comment}

@@ -1,0 +1,11 @@
+Lez22 Basi di dati - 22-12-26
+
+--- Operatori di giunzione derivati
+- Theta join: Il predicato di join è indicato esplicitamente e l'operatore è indipendente dallo schema. Richiede una precondizione nella quale gli schemi delle due relazioni $r_1, r_2$ siano disgiunti: $X_1 \cap X_2 = \emptyset$.
+
+- Equi-join
+
+--- Forme brevi
+- Ridenominazione
+
+% Le slide non mi soddisfano, uso il libro di testo.

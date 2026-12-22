@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797504807.29826 "/home/F27/Desktop/UniVR/3rd Year/Basi di dati/Dispensa/main.tex" "main.pdf" "main" 1797504808.34738 0
+["pdflatex"] 1797949806.18909 "/home/F27/Desktop/UniVR/3rd Year/Basi di dati/Dispensa/main.tex" "main.pdf" "main" 1797949807.25922 0
   "/home/F27/Desktop/UniVR/3rd Year/Basi di dati/Dispensa/main.tex" 1796122819.25901 1099 072f6e9efb13c9ca62a6a4d544cfc4b2 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -54,7 +54,6 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb" 1248133631 36118 fad905eba93cff5bce1e185fe980a177 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb" 1248133631 24252 1e4e051947e12dfb50fee0b7f4e26e3a ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/latxfont/lasy10.pfb" 1248133631 10304 e98704f815e417bc375e9a880a38e542 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb" 1215737283 136101 f533469f523533d38317ab5729d00c8a ""
   "/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1795478400 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty" 1591045760 12594 0d51ac3a545aaaa555021326ff22a6cc ""
@@ -100,7 +99,7 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796489266 3520604 7c49bb14c7b621a37e1fb48857a3140f ""
   "Chapters/1.tex" 1796132411.4912 18071 aa565e4ec41a10e8c31417fea832136c ""
   "Chapters/2.tex" 1796134581.3989 18090 5638f16883d3cb845c04a2df4e89fdf8 ""
-  "Chapters/3.tex" 1797504807.02563 5714 d07ee76df4618faac7742eecde22fd47 ""
+  "Chapters/3.tex" 1797949805.93475 10880 ac79379a676ef0c3255a36ebab28f2fc ""
   "Configs/boxes.tex" 1741537640 105 f954940cf4b37fa479aa44bd5b1341c1 ""
   "Configs/formats.tex" 1793437433.84377 192 1cf1b9f9d311af7166fd6c0ff934aec7 ""
   "Configs/packages.tex" 1792568956.95317 1052 1c0d4e0a0348582d6b8ee21f8be9b8ab ""
@@ -120,9 +119,9 @@
   "Images/Ternary_to_indipendent.png" 1793436319.60294 26472 7b4498fb001ab3eaf6199ce6b3c2bb43 ""
   "Images/Ternary_to_two_binaries.png" 1793436368.36542 22595 a9cae88caa3625c63becf1bbbfd45a16 ""
   "Images/Translation_entity.png" 1796134287.4163 12938 865d0a780b2b1de14ddd382598debaf8 ""
-  "main.aux" 1797504808.24763 4770 9a8195760616280544b3519b69242c32 "pdflatex"
+  "main.aux" 1797949807.15985 5340 60a44522f55fc07fe2c64132ea0480dc "pdflatex"
   "main.tex" 1796122819.25901 1099 072f6e9efb13c9ca62a6a4d544cfc4b2 ""
-  "main.toc" 1797504808.24863 1686 654b063a584170875e4b9aec14306bad "pdflatex"
+  "main.toc" 1797949807.16085 1686 6cb23e28d1db6b0ec80f916a1340c670 "pdflatex"
   (generated)
   "main.aux"
   "main.fls"
